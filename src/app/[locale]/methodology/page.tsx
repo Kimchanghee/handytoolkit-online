@@ -10,7 +10,7 @@ const UPDATED = '2026-12-04';
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: '계산 기준과 한계 | HandyTools',
+    title: '계산 기준과 한계',
     description:
       'HandyTools의 8개 도구가 무엇을 계산하고 무엇을 하지 않는지, 결과를 어떤 기준으로 검증했는지, 광고와 제휴가 결과에 영향을 주지 않는 이유를 안내합니다.',
     alternates: { canonical: `/${locale}/methodology` },
