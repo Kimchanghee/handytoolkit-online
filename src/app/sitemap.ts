@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const tool of TOOLS) {
       entries.push({ url: `${SITE}/${locale}/tools/${tool.slug}${T}`, lastModified, changeFrequency: 'monthly', priority: 0.8 });
     }
-    for (const p of ['privacy', 'terms', 'contact']) {
+    for (const p of ['privacy', 'terms', 'contact', 'methodology']) {
       entries.push({ url: `${SITE}/${locale}/${p}${T}`, lastModified, changeFrequency: 'yearly', priority: 0.3 });
     }
   }
@@ -27,3 +27,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const slug of BLOG) entries.push({ url: `${SITE}/blog/${slug}/`, lastModified, changeFrequency: 'yearly', priority: 0.5 });
   return entries;
 }
+
+export const dynamic = 'force-static';
