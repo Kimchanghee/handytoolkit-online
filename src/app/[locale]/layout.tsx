@@ -4,6 +4,7 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import { notFound } from 'next/navigation';
 import { CONTACT_EMAIL, HOME_SEO, ORG_ID, SITE, SITE_ID, jsonLdScript } from '@/lib/seo';
 import { locales, type Locale } from '@/i18n/config';
+import Script from 'next/script';
 import './globals.css';
 
 interface Props {
@@ -55,7 +56,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     verification: {
       google: process.env.GOOGLE_SITE_VERIFICATION,
-      other: { 'naver-site-verification': 'f38a47d490e8957953233d207dcf1e937a05d647' },
+      other: {
+        'naver-site-verification': 'f38a47d490e8957953233d207dcf1e937a05d647',
+        // AdSense: publisher meta lets Google verify the site and run auto ads.
+        'google-adsense-account': 'ca-pub-4490818204529253',
+      },
     },
   };
 }
@@ -90,6 +95,13 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(ldJson) }} />
+      <Script
+        id="adsbygoogle-loader"
+        async
+        strategy="afterInteractive"
+        crossOrigin="anonymous"
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253"
+      />
       <NextIntlClientProvider locale={locale} messages={messages}>
         {children}
       </NextIntlClientProvider>

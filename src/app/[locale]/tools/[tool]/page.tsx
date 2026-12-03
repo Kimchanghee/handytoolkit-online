@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { TOOLS, getToolBySlug } from '@/tools/registry';
 import { locales, type Locale } from '@/i18n/config';
 import SiteFooter from '@/components/SiteFooter';
+import SafeInlineSponsored from '@/components/SafeInlineSponsored';
 import { ORG_ID, SEO_DATE, SITE, SITE_ID, TOOL_SEO, jsonLdScript } from '@/lib/seo';
 
 interface Props {
@@ -219,6 +220,9 @@ export default async function ToolPage({ params }: Props) {
             </Link>
           </div>
         )}
+
+        {/* Ad slot below the tool result. The component reserves 250px, so the ad cannot shift layout. */}
+        <SafeInlineSponsored placement={`tool-${tool}-result`} />
 
         {guide && (
           <section className="mt-10 grid gap-4 rounded-xl border bg-white p-6 text-slate-700 md:grid-cols-[1.2fr_1fr]">
