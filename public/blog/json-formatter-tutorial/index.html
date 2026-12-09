@@ -1,26 +1,137 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>How to Format and Validate JSON Online (Free, No Sign-Up) - HandyToolkit</title>
-<meta name="description" content="Step-by-step guide to formatting and validating JSON with our free online tool."/>
-<meta name="keywords" content="json formatter, json validator, format json online"/>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>JSON Formatter Tutorial: The 9 Errors That Break Valid-Looking JSON | HandyToolkit</title>
+<meta name="description" content="Trailing commas, single quotes, BOM and duplicate keys: every common JSON parse error with a before/after example, plus how to format large files safely."/>
+<meta name="keywords" content="json formatter, json validator, json.parse error, jsonl, JSON 포맷터, JSON 검사"/>
 <meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta name="google-adsense-account" content="ca-pub-4490818204529253"/>
 <link rel="canonical" href="https://handytoolkit.online/blog/json-formatter-tutorial/"/>
+<link rel="alternate" hreflang="en" href="https://handytoolkit.online/blog/json-formatter-tutorial/"/>
+<link rel="alternate" hreflang="ko" href="https://handytoolkit.online/ko/blog/json-formatter-tutorial/"/>
+<link rel="alternate" hreflang="x-default" href="https://handytoolkit.online/blog/json-formatter-tutorial/"/>
 <meta property="og:type" content="article"/>
-<meta property="og:title" content="How to Format and Validate JSON Online (Free, No Sign-Up)"/>
-<meta property="og:description" content="Step-by-step guide to formatting and validating JSON with our free online tool."/>
+<meta property="og:title" content="JSON Formatter Tutorial: The 9 Errors That Break Valid-Looking JSON"/>
+<meta property="og:description" content="Trailing commas, single quotes, BOM and duplicate keys: every common JSON parse error with a before/after example, plus how to format large files safely."/>
 <meta property="og:url" content="https://handytoolkit.online/blog/json-formatter-tutorial/"/>
-<meta property="article:published_time" content="2026-05-07T00:00:00Z"/>
+<meta property="og:site_name" content="HandyToolkit"/>
+<meta property="article:published_time" content="2026-12-09"/>
+<meta property="article:modified_time" content="2026-12-09"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="How to Format and Validate JSON Online (Free, No Sign-Up)"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Format and Validate JSON Online (Free, No Sign-Up)","description":"Step-by-step guide to formatting and validating JSON with our free online tool.","author":{"@type":"Organization","name":"HandyToolkit"},"publisher":{"@type":"Organization","name":"HandyToolkit"},"datePublished":"2026-05-07","dateModified":"2026-05-07","mainEntityOfPage":{"@type":"WebPage","@id":"https://handytoolkit.online/blog/json-formatter-tutorial/"},"keywords":"json formatter, json validator, format json online"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://handytoolkit.online/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://handytoolkit.online/blog/"},{"@type":"ListItem","position":3,"name":"How to Format and Validate JSON Online (Free, No Sign-Up)","item":"https://handytoolkit.online/blog/json-formatter-tutorial/"}]}</script>
-<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:#0a0a0a;color:#e5e5e5;line-height:1.7;font-size:16px}header{background:#141414;border-bottom:1px solid #262626;padding:1rem 0}nav{max-width:900px;margin:0 auto;padding:0 1.5rem;display:flex;justify-content:space-between;align-items:center}.logo{color:#0ea5e9;font-weight:700;font-size:1.3rem;text-decoration:none}main{max-width:760px;margin:0 auto;padding:3rem 1.5rem}h1{font-size:2.4rem;line-height:1.2;margin-bottom:1rem;color:#fff}h2{font-size:1.6rem;margin:2rem 0 1rem;color:#0ea5e9}h3{font-size:1.2rem;margin:1.5rem 0 .5rem}p{margin-bottom:1rem;color:#cccccc}a{color:#0ea5e9}.meta{color:#888;font-size:.9rem;margin-bottom:2rem}.posts{list-style:none;margin-top:2rem}.posts li{padding:1.2rem 0;border-bottom:1px solid #262626}.posts a{font-size:1.1rem;font-weight:600;text-decoration:none;display:block;margin-bottom:.4rem;color:#fff}.posts a:hover{color:#0ea5e9}.posts .desc{color:#999;font-size:.95rem}.tags{margin-top:1.5rem;color:#888;font-size:.85rem}footer{background:#141414;padding:2rem;text-align:center;color:#888;margin-top:4rem;font-size:.9rem}footer a{margin:0 .8rem}</style></head><body>
-<header><nav><a href="/" class="logo">HandyToolkit</a><div><a href="/">Home</a> | <a href="/blog/">Blog</a></div></nav></header>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "JSON Formatter Tutorial: The 9 Errors That Break Valid-Looking JSON", "description": "Trailing commas, single quotes, BOM and duplicate keys: every common JSON parse error with a before/after example, plus how to format large files safely.", "inLanguage": "en", "author": {"@type": "Organization", "name": "HandyToolkit", "url": "https://handytoolkit.online/about/"}, "publisher": {"@type": "Organization", "name": "HandyToolkit"}, "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://handytoolkit.online/blog/json-formatter-tutorial/"}, "keywords": "json formatter, json validator, json.parse error, jsonl, JSON 포맷터, JSON 검사"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://handytoolkit.online/ko/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://handytoolkit.online/blog/"}, {"@type": "ListItem", "position": 3, "name": "JSON Formatter Tutorial: The 9 Errors That Break Valid-Looking JSON", "item": "https://handytoolkit.online/blog/json-formatter-tutorial/"}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4490818204529253" crossorigin="anonymous"></script>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:#0a0a0a;color:#e5e5e5;line-height:1.75;font-size:17px}header{background:#141414;border-bottom:1px solid #262626;padding:1rem 0}nav{max-width:900px;margin:0 auto;padding:0 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem}.logo{color:#0ea5e9;font-weight:700;font-size:1.3rem;text-decoration:none}nav .links a{color:#cbd5e1;text-decoration:none;margin-left:1rem;font-size:.95rem}nav .links a:hover{color:#0ea5e9}main{max-width:760px;margin:0 auto;padding:3rem 1.5rem 4rem}h1{font-size:2.1rem;line-height:1.3;margin-bottom:1rem;color:#fff}h2{font-size:1.45rem;margin:2.4rem 0 .9rem;color:#0ea5e9;line-height:1.35}h3{font-size:1.12rem;margin:1.6rem 0 .5rem;color:#f1f5f9}p{margin-bottom:1.05rem;color:#d4d4d4}ul,ol{margin:0 0 1.1rem 1.35rem;color:#d4d4d4}li{margin-bottom:.45rem}a{color:#38bdf8}strong{color:#fff}code{background:#171717;border:1px solid #2a2a2a;border-radius:4px;padding:.1rem .35rem;font-size:.92em;color:#7dd3fc}pre{background:#111;border:1px solid #262626;border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.2rem}pre code{background:none;border:0;padding:0;color:#cbd5e1;font-size:.88rem;line-height:1.6}table{width:100%;border-collapse:collapse;margin:0 0 1.4rem;font-size:.92rem;display:block;overflow-x:auto}th,td{border:1px solid #2a2a2a;padding:.55rem .7rem;text-align:left;vertical-align:top}th{background:#171717;color:#fff;font-weight:600}blockquote{border-left:3px solid #0ea5e9;background:#111;padding:.8rem 1rem;margin:0 0 1.2rem;color:#cbd5e1}.meta{color:#8a8a8a;font-size:.9rem;margin-bottom:1.6rem}.meta a{color:#8a8a8a}.meta a:hover{color:#0ea5e9}.tags{margin-top:2.4rem;color:#777;font-size:.85rem}.related{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid #262626}.related h2{font-size:1.15rem;margin-top:0}.related ul{list-style:none;margin-left:0}.related li{margin-bottom:.6rem}.toc{background:#111;border:1px solid #262626;border-radius:8px;padding:1rem 1.2rem;margin-bottom:2rem}.toc p{font-weight:600;color:#fff;margin-bottom:.5rem}.toc ol{margin-bottom:0;font-size:.93rem}footer{background:#141414;border-top:1px solid #262626;padding:2rem 0;text-align:center;color:#8a8a8a;font-size:.88rem}footer a{color:#8a8a8a;margin:0 .6rem;text-decoration:none}footer a:hover{color:#0ea5e9}.posts{list-style:none;margin-left:0}.posts li{padding:1.2rem 0;border-bottom:1px solid #262626}.posts a.t{font-size:1.1rem;font-weight:600;text-decoration:none;color:#fff;display:block;margin-bottom:.35rem}.posts a.t:hover{color:#0ea5e9}.posts p{margin-bottom:.3rem;color:#a3a3a3;font-size:.94rem}@media(max-width:640px){h1{font-size:1.6rem}h2{font-size:1.25rem}main{padding:2rem 1.1rem 3rem}}</style></head><body>
+<header><nav><a href="/ko/" class="logo">HandyToolkit</a><div class="links"><a href="/ko/">Home</a><a href="/ko/tools/">Tools</a><a href="/blog/">Blog</a><a href="/about/">About</a></div></nav></header>
 <main>
-<p class="meta"><a href="/">Home</a> > <a href="/blog/">Blog</a></p>
-<h1>How to Format and Validate JSON Online (Free, No Sign-Up)</h1>
-<p class="meta">Published 2026-05-07 by HandyToolkit - 4 min read</p>
-<p>Step-by-step guide to formatting and validating JSON with our free online tool. In this article, we cover the essentials based on real-world usage and 2026 data.</p><h2>Quick answer</h2><p>For most users searching for this topic, the fastest path is to use a free, browser-based tool like <a href="https://handytoolkit.online/">HandyToolkit</a>. No installation, no upload, results in seconds.</p><h2>Why this matters in 2026</h2><p>The landscape for developer tools changed significantly with new regulations, new platforms, and shifting user expectations. Tools that worked five years ago are now slow, ad-laden, or have been acquired and degraded. We built HandyToolkit specifically to solve this problem.</p><h2>Step-by-step guide</h2><p><strong>Step 1.</strong> Open <a href="https://handytoolkit.online/">handytoolkit.online</a> in your browser. No registration, no email required.</p><p><strong>Step 2.</strong> Locate the relevant tool from the homepage grid.</p><p><strong>Step 3.</strong> Enter your input. The tool processes everything client-side - your data never leaves your browser.</p><p><strong>Step 4.</strong> Copy the result. Most tools support one-click copy and download.</p><h2>Common pitfalls</h2><p>The most common mistake users make is uploading sensitive data to web tools that send everything to a server. HandyToolkit uses client-side processing where possible.</p><p>Another pitfall is relying on outdated information. We update content monthly with the latest standards for 2026.</p><h2>Pro tips</h2><p>Bookmark the tool URLs - the homepage at <a href="https://handytoolkit.online/">HandyToolkit</a> loads in under 200ms on a 4G connection.</p><p>Use keyboard shortcuts where shown. Most tools support Cmd/Ctrl+Enter to execute.</p><h2>Related articles</h2><ul><li><a href="/blog/jwt-decoder-guide/">Decoding JWT Tokens Safely in 2026</a></li><li><a href="/blog/strong-password-tips/">How to Generate Strong Passwords That Survive 2026 Attacks</a></li><li><a href="/blog/base64-encoding-explained/">Base64 Encoding Explained for Developers</a></li></ul><h2>Conclusion</h2><p>HandyToolkit exists to make developer tools fast, free, and respectful of your time. Try the homepage at <a href="https://handytoolkit.online/">handytoolkit.online</a>.</p>
-<p class="tags">Tags: json formatter, json validator, format json online</p>
+<p class="meta"><a href="/ko/">Home</a> › <a href="/blog/">Blog</a> › JSON Formatter Tutorial: The 9 Errors That Break Valid-Looking JSON</p>
+<h1>JSON Formatter Tutorial: The 9 Errors That Break Valid-Looking JSON</h1>
+<p class="meta">Published 2026-12-09 · Updated 2026-12-09 · HandyToolkit · 9 min read · <a href="/ko/blog/json-formatter-tutorial/">한국어로 읽기</a></p>
+<p>JSON looks forgiving. It is not. A single trailing comma or a smart quote pasted from a document will make <code>JSON.parse</code> throw, and the error message ("Unexpected token } in JSON at position 182") tells you almost nothing about which line is wrong. This tutorial walks through the nine errors that account for most broken JSON in real projects, each with a before/after pair you can paste into a <a href="/ko/tools/json-formatter/">formatter</a> to see the fix, then covers how to handle files that are too big for a browser tab.</p>
+
+<h2>First, what a formatter does that a validator does not</h2>
+<p>Three different operations get called "formatting", and knowing which one a tool performs explains most confusion:</p>
+<ul>
+<li><strong>Validate</strong> — parse the text and answer yes or no. It changes nothing.</li>
+<li><strong>Pretty-print</strong> — parse, then re-serialize with indentation and newlines. This normalises quotes, spacing and key order to what the JSON spec allows, so it can <em>fail</em> on input that "looks fine" but is not valid JSON.</li>
+<li><strong>Minify</strong> — parse and re-serialize without whitespace, for wire transfer or storage.</li>
+</ul>
+<p>A formatter that refuses your document is giving you information: the document is not JSON, whatever the file extension says. Do not "fix" it by switching to a lenient parser unless you also control both ends.</p>
+
+<h2>The nine errors, in order of how often they appear</h2>
+
+<h3>1. Trailing commas</h3>
+<p>JavaScript object literals allow a comma after the last property; JSON does not.</p>
+<pre><code>// invalid
+{ "name": "Ada", "role": "engineer", }
+
+// valid
+{ "name": "Ada", "role": "engineer" }</code></pre>
+<p>This is the number one cause when a human hand-edited a config file. Arrays have the same rule.</p>
+
+<h3>2. Single quotes or unquoted keys</h3>
+<p>JSON strings use double quotes only, and every key must be quoted.</p>
+<pre><code>// invalid (valid JavaScript, invalid JSON)
+{ id: 1, 'title': 'Draft' }
+
+// valid
+{ "id": 1, "title": "Draft" }</code></pre>
+<p>If you need comments, single quotes and trailing commas in a config file, you want JSON5, JSONC or YAML — choose one deliberately and configure the loader accordingly. A <code>.json</code> file read by a strict parser will reject all three.</p>
+
+<h3>3. Comments</h3>
+<p>JSON has no comment syntax. <code>//</code> and <code>/* */</code> are both invalid. Tools that accept them are using JSONC (the format VS Code uses for <code>settings.json</code>) or an extension like HJSON.</p>
+
+<h3>4. Invisible characters: BOM, non-breaking space, smart quotes</h3>
+<p>Copying from Word, an email client or a PDF brings characters that look identical to the eye and are not: a UTF-8 BOM (EF BB BF) at the start, U+00A0 instead of a space, U+201C/U+201D instead of <code>"</code>. The parser reports an error at position 0 or 1 and you see nothing wrong.</p>
+<pre><code># find the culprits (Linux/macOS)
+grep -c $'\xc2\xa0' data.json      # non-breaking spaces
+head -c 3 data.json | xxd          # efbbbf means a BOM
+python3 -c "open('data.json','rb').read().decode('utf-8-sig')"  # strips BOM</code></pre>
+
+<h3>5. NaN, Infinity and undefined</h3>
+<p>These are JavaScript values, not JSON. <code>JSON.stringify(NaN)</code> silently writes <code>null</code>, which is why a value can "disappear" between the server and the client. Send <code>null</code>, a string (<code>"NaN"</code>), or a sentinel like <code>-1</code> and document it.</p>
+
+<h3>6. Duplicate keys</h3>
+<p>Technically allowed by the grammar, practically a bug: the last value wins in every mainstream parser, and different serializers may preserve a different one. A formatter that de-duplicates the object is doing you a favour; a validator that warns is doing you two.</p>
+<pre><code>{ "id": 1, "id": 2 }   // parses, but which id do you expect?</code></pre>
+
+<h3>7. Unescaped control characters inside strings</h3>
+<p>Raw newlines, tabs and backslashes inside a string are invalid. They must be <code>\n</code>, <code>\t</code>, <code>\\</code>. Windows paths are the classic victim: <code>"C:\users\data"</code> is invalid because <code>\u</code> starts a unicode escape.</p>
+<pre><code>// invalid
+{ "path": "C:\users\data" }
+
+// valid
+{ "path": "C:\\users\\data" }</code></pre>
+
+<h3>8. Numbers JSON cannot express</h3>
+<p>Leading zeros (<code>01</code>), a leading plus (<code>+1</code>), a bare decimal point (<code>.5</code>), hex (<code>0x1F</code>) and <code>Infinity</code> are all invalid. Also watch large integers: JavaScript represents every number as a double, so <code>9007199254740993</code> becomes <code>9007199254740992</code>. IDs above 2<sup>53</sup>−1 should travel as strings.</p>
+
+<h3>9. Concatenated objects (JSON Lines mistaken for JSON)</h3>
+<pre><code>{"id":1}
+{"id":2}</code></pre>
+<p>This is JSONL/NDJSON, one document per line, and it is not a single JSON value. Parsing it as JSON fails at the second line. It is the right format for logs and streaming, and the wrong format for anything expecting one document.</p>
+
+<h2>How to debug a parse error without guessing</h2>
+<ol>
+<li><strong>Read the position.</strong> <code>Unexpected token } in JSON at position 182</code> means the <em>parser</em> gave up at byte 182; the real mistake is usually a few characters earlier, often the comma before the closing brace.</li>
+<li><strong>Pretty-print first if it parses at all.</strong> If the document parses, formatting it will expose structure and ordering problems you cannot see in a wall of text.</li>
+<li><strong>Bisect.</strong> Delete the second half of the file and re-parse. Repeat. With a big file this finds the offending block in log₂(n) steps.</li>
+<li><strong>Check the encoding before the syntax.</strong> A BOM or a smart quote makes every subsequent position meaningless.</li>
+</ol>
+
+<h2>Formatting large files without freezing the tab</h2>
+<p>Browsers handle a few megabytes of JSON comfortably and start struggling around 10–20 MB, mostly because tree views with thousands of DOM nodes are expensive. Practical options:</p>
+<ul>
+<li><strong>Command line</strong>: <code>jq . big.json</code> pretty-prints; <code>jq -c .</code> minifies; <code>jq '.[] | select(.amount &gt; 100)'</code> filters without loading a UI.</li>
+<li><strong>Streaming</strong>: for log files, <code>jq -c</code> per line on JSONL keeps memory flat.</li>
+<li><strong>Split first</strong>: if you only need one record, extract it with <code>jq '.items[42]'</code> and format that.</li>
+<li><strong>Collapse-by-default viewers</strong> render the top level and expand on demand, which is why a good online formatter stays usable at sizes where a flat textarea does not.</li>
+</ul>
+
+<h2>Format on write, validate on read</h2>
+<p>The durable fix is process, not vigilance:</p>
+<ul>
+<li>Run a formatter (prettier, <code>jq</code>, <code>python -m json.tool</code>) as a pre-commit hook on every <code>.json</code> file.</li>
+<li>Validate incoming payloads with a schema (JSON Schema, Zod, Pydantic) so a bad shape fails at the boundary with a useful message.</li>
+<li>Never hand-edit a machine-written JSON file; regenerate it.</li>
+<li>Round-trip through a parser before committing: if <code>jq .</code> fails, the file is broken and CI will find it later at a worse time.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Is JSON the same as a JavaScript object?</h3>
+<p>No. JSON is a text format with a strict grammar: no functions, no undefined, no comments, double-quoted keys only. Almost all JSON is valid JavaScript, but plenty of JavaScript object syntax is not valid JSON.</p>
+<h3>Why does my formatter reorder my keys?</h3>
+<p>Most formatters preserve insertion order, but some sort keys alphabetically to produce stable diffs. If key order matters to your code, you have a design problem — JSON objects are explicitly unordered by the spec.</p>
+<h3>Can JSON have a BOM?</h3>
+<p>The spec says a parser may ignore one, and many do. JavaScript's <code>JSON.parse</code> does not, which is why files produced by Windows tools fail in the browser.</p>
+<h3>What is the best indentation?</h3>
+<p>Two spaces for human-edited config, none for anything sent over a network. Indentation is pure overhead on the wire: a 1 MB payload can grow by 20–30%.</p>
+<h3>How do I compare two JSON files?</h3>
+<p>Normalise both (pretty-print with sorted keys) and diff the text, or compare parsed values in code. Comparing raw text produces noise from key order and spacing alone.</p>
+<p>Paste the broken document into the <a href="/ko/tools/json-formatter/">HandyToolkit JSON formatter</a> to see the exact line, or use it in the other direction to minify a payload before shipping it.</p>
+
+<p class="tags">Tags: json formatter, json validator, json.parse error, jsonl, JSON 포맷터, JSON 검사</p>
+<div class="related"><h2>Keep reading</h2><ul><li><a href="/blog/strong-password-tips/">What Actually Makes a Password Strong in 2026 (Length, Entropy, and the Breach Test)</a></li><li><a href="/blog/jwt-decoder-guide/">Decoding a JWT Safely: What header, payload and signature Really Prove</a></li><li><a href="/blog/base64-encoding-explained/">Base64 Explained: Why It Grows 33%, When It Is the Wrong Tool, and the URL-Safe Variant</a></li></ul>
+<p style="margin-top:1rem"><a href="/blog/">← Back to the blog</a></p></div>
 </main>
-<footer><a href="/">Home</a><a href="/about/">About</a><a href="/blog/">Blog</a><br/><br/>Copyright 2026 handytoolkit.online</footer>
+<footer><a href="/ko/">Home</a><a href="/ko/tools/">Tools</a><a href="/blog/">Blog</a><a href="/ko/privacy/">Privacy</a><a href="/ko/terms/">Terms</a><a href="/ko/contact/">Contact</a><br/><br/>© 2026 handytoolkit.online</footer>
 </body></html>

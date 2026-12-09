@@ -25,6 +25,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ url: `${SITE}/about/`, lastModified, changeFrequency: 'monthly', priority: 0.5 });
   entries.push({ url: `${SITE}/blog/`, lastModified, changeFrequency: 'monthly', priority: 0.6 });
   for (const slug of BLOG) entries.push({ url: `${SITE}/blog/${slug}/`, lastModified, changeFrequency: 'yearly', priority: 0.5 });
+  // Korean blog (primary locale): static pages under public/ko/blog/
+  entries.push({ url: `${SITE}/ko/blog/`, lastModified, changeFrequency: 'weekly', priority: 0.7 });
+  for (const slug of BLOG) entries.push({ url: `${SITE}/ko/blog/${slug}/`, lastModified, changeFrequency: 'yearly', priority: 0.6 });
   return entries;
 }
 
