@@ -1,0 +1,102 @@
+<p>JSON looks forgiving. It is not. A single trailing comma or a smart quote pasted from a document will make <code>JSON.parse</code> throw, and the error message ("Unexpected token } in JSON at position 182") tells you almost nothing about which line is wrong. This tutorial walks through the nine errors that account for most broken JSON in real projects, each with a before/after pair you can paste into a <a href="/ko/tools/json-formatter/">formatter</a> to see the fix, then covers how to handle files that are too big for a browser tab.</p>
+
+<h2>First, what a formatter does that a validator does not</h2>
+<p>Three different operations get called "formatting", and knowing which one a tool performs explains most confusion:</p>
+<ul>
+<li><strong>Validate</strong> — parse the text and answer yes or no. It changes nothing.</li>
+<li><strong>Pretty-print</strong> — parse, then re-serialize with indentation and newlines. This normalises quotes, spacing and key order to what the JSON spec allows, so it can <em>fail</em> on input that "looks fine" but is not valid JSON.</li>
+<li><strong>Minify</strong> — parse and re-serialize without whitespace, for wire transfer or storage.</li>
+</ul>
+<p>A formatter that refuses your document is giving you information: the document is not JSON, whatever the file extension says. Do not "fix" it by switching to a lenient parser unless you also control both ends.</p>
+
+<h2>The nine errors, in order of how often they appear</h2>
+
+<h3>1. Trailing commas</h3>
+<p>JavaScript object literals allow a comma after the last property; JSON does not.</p>
+<pre><code>// invalid
+{ "name": "Ada", "role": "engineer", }
+
+// valid
+{ "name": "Ada", "role": "engineer" }</code></pre>
+<p>This is the number one cause when a human hand-edited a config file. Arrays have the same rule.</p>
+
+<h3>2. Single quotes or unquoted keys</h3>
+<p>JSON strings use double quotes only, and every key must be quoted.</p>
+<pre><code>// invalid (valid JavaScript, invalid JSON)
+{ id: 1, 'title': 'Draft' }
+
+// valid
+{ "id": 1, "title": "Draft" }</code></pre>
+<p>If you need comments, single quotes and trailing commas in a config file, you want JSON5, JSONC or YAML — choose one deliberately and configure the loader accordingly. A <code>.json</code> file read by a strict parser will reject all three.</p>
+
+<h3>3. Comments</h3>
+<p>JSON has no comment syntax. <code>//</code> and <code>/* */</code> are both invalid. Tools that accept them are using JSONC (the format VS Code uses for <code>settings.json</code>) or an extension like HJSON.</p>
+
+<h3>4. Invisible characters: BOM, non-breaking space, smart quotes</h3>
+<p>Copying from Word, an email client or a PDF brings characters that look identical to the eye and are not: a UTF-8 BOM (EF BB BF) at the start, U+00A0 instead of a space, U+201C/U+201D instead of <code>"</code>. The parser reports an error at position 0 or 1 and you see nothing wrong.</p>
+<pre><code># find the culprits (Linux/macOS)
+grep -c $'\xc2\xa0' data.json      # non-breaking spaces
+head -c 3 data.json | xxd          # efbbbf means a BOM
+python3 -c "open('data.json','rb').read().decode('utf-8-sig')"  # strips BOM</code></pre>
+
+<h3>5. NaN, Infinity and undefined</h3>
+<p>These are JavaScript values, not JSON. <code>JSON.stringify(NaN)</code> silently writes <code>null</code>, which is why a value can "disappear" between the server and the client. Send <code>null</code>, a string (<code>"NaN"</code>), or a sentinel like <code>-1</code> and document it.</p>
+
+<h3>6. Duplicate keys</h3>
+<p>Technically allowed by the grammar, practically a bug: the last value wins in every mainstream parser, and different serializers may preserve a different one. A formatter that de-duplicates the object is doing you a favour; a validator that warns is doing you two.</p>
+<pre><code>{ "id": 1, "id": 2 }   // parses, but which id do you expect?</code></pre>
+
+<h3>7. Unescaped control characters inside strings</h3>
+<p>Raw newlines, tabs and backslashes inside a string are invalid. They must be <code>\n</code>, <code>\t</code>, <code>\\</code>. Windows paths are the classic victim: <code>"C:\users\data"</code> is invalid because <code>\u</code> starts a unicode escape.</p>
+<pre><code>// invalid
+{ "path": "C:\users\data" }
+
+// valid
+{ "path": "C:\\users\\data" }</code></pre>
+
+<h3>8. Numbers JSON cannot express</h3>
+<p>Leading zeros (<code>01</code>), a leading plus (<code>+1</code>), a bare decimal point (<code>.5</code>), hex (<code>0x1F</code>) and <code>Infinity</code> are all invalid. Also watch large integers: JavaScript represents every number as a double, so <code>9007199254740993</code> becomes <code>9007199254740992</code>. IDs above 2<sup>53</sup>−1 should travel as strings.</p>
+
+<h3>9. Concatenated objects (JSON Lines mistaken for JSON)</h3>
+<pre><code>{"id":1}
+{"id":2}</code></pre>
+<p>This is JSONL/NDJSON, one document per line, and it is not a single JSON value. Parsing it as JSON fails at the second line. It is the right format for logs and streaming, and the wrong format for anything expecting one document.</p>
+
+<h2>How to debug a parse error without guessing</h2>
+<ol>
+<li><strong>Read the position.</strong> <code>Unexpected token } in JSON at position 182</code> means the <em>parser</em> gave up at byte 182; the real mistake is usually a few characters earlier, often the comma before the closing brace.</li>
+<li><strong>Pretty-print first if it parses at all.</strong> If the document parses, formatting it will expose structure and ordering problems you cannot see in a wall of text.</li>
+<li><strong>Bisect.</strong> Delete the second half of the file and re-parse. Repeat. With a big file this finds the offending block in log₂(n) steps.</li>
+<li><strong>Check the encoding before the syntax.</strong> A BOM or a smart quote makes every subsequent position meaningless.</li>
+</ol>
+
+<h2>Formatting large files without freezing the tab</h2>
+<p>Browsers handle a few megabytes of JSON comfortably and start struggling around 10–20 MB, mostly because tree views with thousands of DOM nodes are expensive. Practical options:</p>
+<ul>
+<li><strong>Command line</strong>: <code>jq . big.json</code> pretty-prints; <code>jq -c .</code> minifies; <code>jq '.[] | select(.amount &gt; 100)'</code> filters without loading a UI.</li>
+<li><strong>Streaming</strong>: for log files, <code>jq -c</code> per line on JSONL keeps memory flat.</li>
+<li><strong>Split first</strong>: if you only need one record, extract it with <code>jq '.items[42]'</code> and format that.</li>
+<li><strong>Collapse-by-default viewers</strong> render the top level and expand on demand, which is why a good online formatter stays usable at sizes where a flat textarea does not.</li>
+</ul>
+
+<h2>Format on write, validate on read</h2>
+<p>The durable fix is process, not vigilance:</p>
+<ul>
+<li>Run a formatter (prettier, <code>jq</code>, <code>python -m json.tool</code>) as a pre-commit hook on every <code>.json</code> file.</li>
+<li>Validate incoming payloads with a schema (JSON Schema, Zod, Pydantic) so a bad shape fails at the boundary with a useful message.</li>
+<li>Never hand-edit a machine-written JSON file; regenerate it.</li>
+<li>Round-trip through a parser before committing: if <code>jq .</code> fails, the file is broken and CI will find it later at a worse time.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Is JSON the same as a JavaScript object?</h3>
+<p>No. JSON is a text format with a strict grammar: no functions, no undefined, no comments, double-quoted keys only. Almost all JSON is valid JavaScript, but plenty of JavaScript object syntax is not valid JSON.</p>
+<h3>Why does my formatter reorder my keys?</h3>
+<p>Most formatters preserve insertion order, but some sort keys alphabetically to produce stable diffs. If key order matters to your code, you have a design problem — JSON objects are explicitly unordered by the spec.</p>
+<h3>Can JSON have a BOM?</h3>
+<p>The spec says a parser may ignore one, and many do. JavaScript's <code>JSON.parse</code> does not, which is why files produced by Windows tools fail in the browser.</p>
+<h3>What is the best indentation?</h3>
+<p>Two spaces for human-edited config, none for anything sent over a network. Indentation is pure overhead on the wire: a 1 MB payload can grow by 20–30%.</p>
+<h3>How do I compare two JSON files?</h3>
+<p>Normalise both (pretty-print with sorted keys) and diff the text, or compare parsed values in code. Comparing raw text produces noise from key order and spacing alone.</p>
+<p>Paste the broken document into the <a href="/ko/tools/json-formatter/">HandyToolkit JSON formatter</a> to see the exact line, or use it in the other direction to minify a payload before shipping it.</p>

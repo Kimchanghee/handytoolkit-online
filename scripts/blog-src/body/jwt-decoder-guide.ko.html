@@ -1,0 +1,79 @@
+<p>JWT는 점으로 구분된 Base64URL 문자열 세 개입니다. 디코딩에는 비밀 키가 필요 없고 코드 두 줄이면 됩니다. 바로 그 때문에 "디코딩"과 "신뢰"를 구분해야 합니다. 이 글은 두 작업이 무엇이 다른지, 각 부분이 실제로 무엇을 증명하는지, 그리고 실무에서 가장 자주 발생하는 JWT 버그 — <code>alg: none</code> 우회, 검사하지 않는 <code>aud</code>, 자정마다 모두를 로그아웃시키는 시계 오차 — 를 다룹니다.</p>
+
+<h2>세 부분</h2>
+<pre><code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9 . eyJzdWIiOiIxMjMiLCJleHAiOjE3NzAwMDAwMDB9 . 4kq3...</code></pre>
+<table>
+<thead><tr><th>부분</th><th>내용</th><th>읽을 수 있는 사람</th><th>서명이 보호하는가</th></tr></thead>
+<tbody>
+<tr><td>Header</td><td><code>alg</code>, <code>typ</code>, <code>kid</code></td><td>누구나</td><td>예</td></tr>
+<tr><td>Payload</td><td>클레임: <code>sub</code>, <code>exp</code>, <code>iat</code>, 권한 등</td><td>누구나</td><td>예</td></tr>
+<tr><td>Signature</td><td>header+payload에 대한 HMAC 또는 RSA/ECDSA 서명</td><td>누구나</td><td>—</td></tr>
+</tbody></table>
+
+<p>받은 JWT의 가운데 부분을 디코딩하면 이메일, 사용자 ID, 요금제 이름, 때로는 실명까지 그대로 읽힙니다. 이는 설계대로입니다. payload는 암호화가 아니라 인코딩입니다. 봉인이 붙은 엽서이지, 봉투에 봉인된 편지가 아닙니다.</p>
+
+<h3>왜 Base64가 아니라 Base64URL인가</h3>
+<p>표준 Base64는 <code>+</code>와 <code>/</code>를 쓰고 <code>=</code> 패딩을 붙입니다. URL 경로에서는 합법이지만 쿼리 문자열과 붙여넣기에서 자주 깨집니다. JWT는 Base64URL을 씁니다. <code>+</code>→<code>-</code>, <code>/</code>→<code>_</code>, 패딩 제거. 그래서 토큰을 URL, 쿠키, <code>Authorization: Bearer</code> 헤더에 추가 이스케이프 없이 넣을 수 있습니다.</p>
+
+<h2>서명이 증명하는 것, 그리고 그것뿐</h2>
+<p>유효한 서명이 증명하는 것은 세 가지입니다. 키를 가진 누군가가 payload에 서명했다는 것, 서명 이후 header와 payload가 바뀌지 않았다는 것, 그리고 header에 적힌 알고리즘이 실제로 쓰였다는 것. 반면 클레임이 사실인지, 아직 유효한지, 우리 서비스 대상인지는 <strong>전혀 증명하지 않습니다.</strong> 그 검사는 직접 작성해야 합니다.</p>
+
+<p>디코딩한 JWT는 사용자 입력입니다. 서명 검증과 클레임 규칙을 모두 통과하기 전까지는 쿼리 파라미터와 같은 의심으로 다루세요.</p>
+
+<h2>검사 1: 알고리즘을 고정해야 합니다</h2>
+<p><code>alg: none</code> 공격은 지금도 프레임워크를 뚫습니다. 검증기가 header의 <code>alg</code>를 그대로 믿으면, 공격자는 값을 <code>none</code>으로 바꾸고 서명을 지워 넣습니다. 일부 라이브러리는 이를 유효한 토큰으로 받아들입니다.</p>
+<pre><code>// 취약: 알고리즘을 토큰에서 가져옴
+jwt.verify(token, secret);
+
+// 수정: 발급하는 알고리즘만 허용
+jwt.verify(token, secret, { algorithms: ['HS256'] });   // Node / jsonwebtoken
+jose.jwtVerify(token, key, { algorithms: ['RS256'] });  // jose
+jwt.decode(token, key, algorithms=['RS256'])            // PyJWT</code></pre>
+<p>관련된 수법이 알고리즘 혼동 공격입니다. HMAC으로 서명한 토큰을 RSA로 검증하면서 공개 키를 HMAC 비밀로 쓰는 경우입니다. 알고리즘을 고정하면 둘 다 막힙니다.</p>
+
+<h2>검사 2: 만료·시작 시각과 시계 오차</h2>
+<p><code>exp</code>(만료)와 <code>nbf</code>(유효 시작)는 초 단위 유닉스 타임스탬프입니다. 실무 문제는 세 가지입니다.</p>
+<ul>
+<li><strong>시계 오차.</strong> 서버 시계는 몇 초씩 어긋납니다. 경계에서 실패하지 않도록 30~60초 여유를 두세요.</li>
+<li><strong><code>exp</code> 누락.</strong> 만료가 없는 토큰은 영원히 유효합니다. 발급 측이 이를 허용하면 유출된 토큰이 죽지 않습니다.</li>
+<li><strong>만료는 폐기가 아닙니다.</strong> 로그아웃해도 <code>exp</code>까지는 유효합니다. 민감한 서비스라면 액세스 토큰 수명을 5~15분으로 짧게 두고, 폐기 가능한 리프레시 토큰과 함께 쓰세요.</li>
+</ul>
+
+<h2>검사 3: audience와 issuer</h2>
+<p>A 서비스용으로 발급된 토큰을 B 서비스가 받아들이면 안 됩니다. 내부 서비스 두 곳이 서명 키를 공유하면서 <code>aud</code>를 확인하지 않으면, 한 곳의 낮은 권한 토큰이 다른 곳의 자격 증명이 됩니다. <code>iss</code>도 같은 방식으로 확인합니다. 여러 발급자를 받는다면 <code>iss</code>는 어느 키 집합을 쓸지 알려주는 값이며, 검증에 쓴 키와 <code>iss</code>가 맞지 않는 토큰은 거부해야 합니다.</p>
+
+<h2>검사 4: 키 교체와 <code>kid</code></h2>
+<p>header의 <code>kid</code>는 어떤 키로 서명했는지 알려줍니다. 안전한 키 교체를 위한 두 가지 규칙: <code>kid</code> 값으로 키 URL을 가져오지 말 것(헤더가 SSRF 경로가 됩니다), 운영 환경에서 "모든 키를 차례로 시도"하지 말 것. 고정된 위치에서 키 집합을 불러와 <code>kid</code>로 선택하고, 모르는 값은 거부하세요.</p>
+
+<h2>토큰을 유출하지 않고 디버깅하기</h2>
+<ul>
+<li><strong>로그가 아니라 브라우저에서 디코딩하세요.</strong> 운영 토큰을 채팅, 이슈, 스크린샷에 붙이는 것은 자격 증명 유출입니다. payload는 보는 사람 누구나 읽습니다.</li>
+<li><strong>타임스탬프를 사람이 읽는 형식으로 확인하세요.</strong> <code>exp 1770000000</code>은 2026-02-02 05:20 UTC입니다. 노트북이 아니라 서버 시계와 비교하세요.</li>
+<li><strong>서명 입력을 정확히 맞추세요.</strong> 서명 대상은 <code>base64url(header) + "." + base64url(payload)</code> 원문 텍스트입니다. JSON을 다시 직렬화하면 키 순서가 바뀌어 "키가 틀린 것 같은" 서명 불일치가 생깁니다.</li>
+<li><strong>전체 체인을 보세요.</strong> "invalid token"의 대부분은 잘못된 키, 잘못된 알고리즘, 시계 오차, <code>Authorization</code> 헤더를 제거하는 프록시, 토큰을 따옴표째 저장한 클라이언트 중 하나입니다.</li>
+</ul>
+
+<h2>대부분의 사고를 막는 설계 규칙</h2>
+<table>
+<thead><tr><th>규칙</th><th>이유</th></tr></thead>
+<tbody>
+<tr><td>액세스 토큰 수명 5~15분</td><td>폐기 목록 없이도 유출 피해를 제한합니다</td></tr>
+<tr><td>payload에 비밀을 넣지 않기</td><td>토큰을 가진 사람 누구나 읽습니다</td></tr>
+<tr><td>브라우저에는 httpOnly·Secure 쿠키</td><td>localStorage는 페이지의 어떤 스크립트든 읽습니다</td></tr>
+<tr><td>모든 verify 호출에 알고리즘 고정</td><td><code>alg: none</code>과 혼동 공격을 막습니다</td></tr>
+<tr><td><code>iss</code>, <code>aud</code>, <code>exp</code>, <code>nbf</code> 검증</td><td>서명만으로는 우리 서비스용인지 유효한지 알 수 없습니다</td></tr>
+<tr><td>URL 파라미터로 토큰을 받지 않기</td><td>리퍼러, 로그, 방문 기록에 남습니다</td></tr>
+</tbody></table>
+
+<h2>자주 묻는 질문</h2>
+<h3>JWT를 복호화해서 payload를 볼 수 있나요?</h3>
+<p>복호화할 것이 없습니다. payload는 Base64URL로 인코딩된 평문입니다. 두 번째 구간을 디코딩하면 JSON이 나옵니다. payload를 감추는 것은 암호화 JWT(JWE, 다섯 구간)뿐입니다.</p>
+<h3>온라인 디코더에 JWT를 붙여넣어도 안전한가요?</h3>
+<p>직접 만든 토큰이나 이미 만료된 토큰만 그렇습니다. 브라우저에서만 동작하는 도구는 아무것도 전송하지 않지만, 그 사실을 외부에서 확인할 수는 없습니다. 유효한 토큰은 어디에 붙여도 살아 있는 자격 증명입니다.</p>
+<h3>Postman에서는 되는데 브라우저에서는 왜 안 되나요?</h3>
+<p>대개 CORS입니다. <code>Authorization</code> 헤더는 사전 요청(preflight)을 유발하고, 서버가 <code>OPTIONS</code>에 응답하지 않으면 실패합니다. 토큰 자체는 문제가 없습니다.</p>
+<h3>세션에 JWT를 써야 하나요?</h3>
+<p>단일 웹앱이라면 쿠키 기반 서버 세션이 더 단순하고 폐기도 쉽습니다. JWT는 여러 서비스가 세션 저장소 없이 같은 토큰을 검증해야 할 때 이득이 있으며, 그때는 짧은 수명과 리프레시 토큰이 필수입니다.</p>
+<h3>비밀 키가 맞는데 "invalid signature"가 나옵니다.</h3>
+<p>대개 인코딩 문제입니다. 설정의 비밀 값이 Base64인데 원문 문자열로 쓰였거나, 검증 전에 payload를 다시 직렬화했습니다. 원래의 압축 문자열로 검증하세요.</p>
+<p>토큰을 확인하려면 <a href="/ko/tools/jwt-decoder/">HandyToolkit JWT 디코더</a>를 쓰세요. header와 payload를 브라우저 안에서 디코딩하고 <code>exp</code>·<code>iat</code>를 읽을 수 있는 날짜로 보여줍니다. 서명 검증은 하지 않으며, 그것이 핵심입니다.</p>

@@ -1,0 +1,73 @@
+<p>Base64 shows up everywhere: data URLs in CSS, email attachments, JSON fields carrying binary, JWT segments, basic-auth headers. It is also the most commonly misused encoding in web development, because it is easy to confuse with encryption and easy to apply to the wrong problem. Here is what the algorithm actually does, why the output is exactly one third bigger, and the four mistakes that cause real bugs.</p>
+
+<h2>What Base64 is for</h2>
+<p>Many transport formats are text-only or reserve certain byte values for control purposes. Base64 turns arbitrary bytes into a string of 64 safe characters (<code>A–Z a–z 0–9 + /</code>) so binary survives a text channel intact. Its job is <strong>safe transmission</strong>, not secrecy.</p>
+
+<table>
+<thead><tr><th>Property</th><th>Base64</th></tr></thead>
+<tbody>
+<tr><td>Reversible without a key</td><td>Yes — anyone can decode it</td></tr>
+<tr><td>Provides secrecy</td><td>No</td></tr>
+<tr><td>Output size</td><td>≈ 4/3 of input, plus padding</td></tr>
+<tr><td>Detects corruption</td><td>Only incidentally (invalid characters or padding length)</td></tr>
+<tr><td>Typical use</td><td>Data URLs, MIME attachments, embedding bytes in JSON/XML</td></tr>
+</tbody></table>
+
+<h2>The 6-bit math: why 33%</h2>
+<p>Base64 takes 3 input bytes (24 bits) and splits them into four 6-bit groups. Each group indexes one of 64 characters.</p>
+<pre><code>"Man"  = 4D 61 6E = 01001101 01100001 01101110
+split into 6-bit groups: 010011 010110 000101 101110
+decimal:                    19     22      5     46
+base64 alphabet:            T      W      F      u
+result: "TWFu"   (3 bytes -> 4 characters)</code></pre>
+<p>Three bytes become four characters, so the output is 4/3 of the input — 33.3% larger. When the input length is not divisible by three, the encoder pads the final group with zero bits and marks it with <code>=</code>:</p>
+<pre><code>"Ma"  -> "TWE="     (2 bytes -> 3 chars + 1 pad)
+"M"   -> "TQ=="     (1 byte  -> 2 chars + 2 pads)</code></pre>
+<p>That padding is why a Base64 string length is always a multiple of four, and why "the string length is not a multiple of 4" is a common decoder error.</p>
+
+<h2>The URL-safe variant</h2>
+<p>Standard Base64 uses <code>+</code> and <code>/</code>. In a URL query string <code>+</code> is read as a space, and in a path <code>/</code> splits segments. Base64URL replaces them (<code>-</code> and <code>_</code>) and usually drops the padding. This is the variant used in JWT and in most APIs that put IDs in paths. Most libraries expose it as an option:</p>
+<pre><code>Python:  base64.urlsafe_b64encode(b"\xfb\xff")
+Node:    Buffer.from(buf).toString('base64url')
+JS:      btoa(...).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')</code></pre>
+
+<h2>Four mistakes that cause real bugs</h2>
+
+<h3>1. Using Base64 as if it were encryption</h3>
+<p>Anyone can decode it, including a curious user who opens devtools. Sending a password, an API key or a token "protected" by Base64 is sending it in plain text with extra steps. If you need secrecy, you need encryption (AES-GCM, libsodium) or TLS — not an encoding.</p>
+
+<h3>2. Forgetting the size cost</h3>
+<p>A 10 MB photo becomes ~13.3 MB as Base64, plus the JSON or HTML around it. In a web page, a Base64 image blocks HTML parsing, cannot be cached separately, and inflates the document every request. Use data URLs for small icons (under a few KB), and normal file requests for anything larger.</p>
+
+<h3>3. Mixing standard and URL-safe alphabets</h3>
+<p>Decoding a URL-safe string with a standard decoder produces garbage or an exception, and vice versa. The symptom is a signature mismatch or a "malformed input" error that appears only for inputs that happen to contain <code>+</code>, <code>/</code> or no padding — which is why it survives local testing and fails in production on some users' data.</p>
+
+<h3>4. Ignoring line breaks and whitespace</h3>
+<p>MIME (email) Base64 wraps at 76 characters with CRLF. Many decoders reject the newlines, others silently strip them. If you copy a Base64 blob from an email into an API field, strip whitespace first or use a decoder that tolerates it.</p>
+
+<h2>Where each variant belongs</h2>
+<table>
+<thead><tr><th>Context</th><th>Variant</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Data URL in CSS/HTML</td><td>Standard</td><td><code>data:image/png;base64,…</code>; keep it small</td></tr>
+<tr><td>Email attachment (MIME)</td><td>Standard, 76-char lines</td><td>Content-Transfer-Encoding: base64</td></tr>
+<tr><td>JWT segments</td><td>Base64URL, no padding</td><td>Decode, never verify with it</td></tr>
+<tr><td>HTTP Basic auth</td><td>Standard</td><td><code>user:pass</code> — only over TLS</td></tr>
+<tr><td>Binary in a JSON field</td><td>URL-safe usually</td><td>Ask what the receiving parser expects</td></tr>
+</tbody></table>
+
+<h2>Base64 vs Base32 vs hex</h2>
+<p>Base64 is the compact choice for binary-in-text. Hex doubles the input (2 characters per byte) but is trivially readable and case-insensitive — good for checksums and hashes you show to humans. Base32 is larger than Base64 but survives case-insensitive channels and avoids look-alike characters, which is why TOTP secrets use it. None of the three is encryption.</p>
+
+<h2>FAQ</h2>
+<h3>Does Base64 make data safe to put in a URL?</h3>
+<p>It makes the characters URL-legal, not the data safe. Anyone with the URL can decode it, and URLs end up in logs, referrers and browser history.</p>
+<h3>Is Base64 compression?</h3>
+<p>The opposite: it is always larger. Compress first (gzip/brotli), then encode.</p>
+<h3>Why does my Base64 look different on two systems?</h3>
+<p>Line wrapping (MIME 76-character lines), padding, or a URL-safe alphabet. Compare after stripping whitespace and normalising padding.</p>
+<h3>Can I store images as Base64 in a database?</h3>
+<p>You can, but you pay 33% more storage and lose streaming, range requests and cheap CDN caching. Store the bytes in object storage and keep a path in the database.</p>
+<h3>How large is the overhead exactly?</h3>
+<p>ceil(n/3) × 4 characters. For 1 MB that is 1,398,104 characters, about 1.33 MB with ASCII encoding.</p>
+<p>To encode or decode a string or a small file, the <a href="/ko/tools/base64-encoder-decoder/">HandyToolkit Base64 tool</a> runs entirely in your browser — nothing is uploaded, which matters when the payload is a private key or a token.</p>

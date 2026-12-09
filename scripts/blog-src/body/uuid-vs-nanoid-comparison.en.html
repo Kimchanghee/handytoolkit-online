@@ -1,0 +1,81 @@
+<p>Choosing an ID format feels like a detail until the table has 50 million rows and every insert lands in a random page of the index. This comparison covers the three formats that actually matter in 2026 — UUIDv4, UUIDv7 and NanoID — on the properties that decide the outcome: collision risk, storage, index locality, sort order and what the string looks like when a customer reads it aloud on the phone.</p>
+
+<h2>The shapes</h2>
+<pre><code>UUIDv4   550e8400-e29b-41d4-a716-446655440000     36 chars, 128 bits (122 random)
+UUIDv7   018f3c2a-7b1e-7cc3-9f2a-1c4d5e6f7a8b     36 chars, 128 bits (48-bit timestamp + random)
+NanoID   V1StGXR8_Z5jdHi6B-myT                    21 chars, 126 bits of entropy</code></pre>
+
+<h2>Collision risk: all three are safe</h2>
+<p>For any realistic dataset, none of these will collide. The birthday bound says the chance of at least one collision in <code>n</code> IDs from a space of size <code>N</code> is roughly n²/2N.</p>
+<table>
+<thead><tr><th>Format</th><th>Random bits</th><th>1 billion IDs</th><th>Collision odds</th></tr></thead>
+<tbody>
+<tr><td>UUIDv4</td><td>122</td><td>10<sup>9</sup></td><td>~10<sup>−19</sup></td></tr>
+<tr><td>NanoID (21 chars)</td><td>126</td><td>10<sup>9</sup></td><td>~10<sup>−20</sup></td></tr>
+<tr><td>UUIDv7</td><td>74 (plus timestamp)</td><td>10<sup>9</sup> within one millisecond</td><td>safe, but the timestamp makes IDs guessable by time</td></tr>
+</tbody></table>
+<p>The practical takeaway: collision is a solved problem; pick on the other properties.</p>
+
+<h2>Storage and index locality: where the real cost lives</h2>
+<p>A UUID stored as <code>text</code> is 36 bytes plus overhead. Stored as <code>uuid</code> (Postgres) it is 16 bytes. NanoID as text is 21 bytes. That difference is trivial next to the second effect:</p>
+<ul>
+<li><strong>UUIDv4 is random.</strong> Every insert goes to a random position of the B-tree index. The index becomes fragmented, the working set no longer fits in memory, and write throughput drops as the table grows. This is measured, not theoretical: at tens of millions of rows, random UUID primary keys routinely cost 2–5× the write I/O of sequential ones.</li>
+<li><strong>UUIDv7 is time-ordered.</strong> The first 48 bits are a millisecond timestamp, so new rows append to the end of the index like an auto-increment integer, while keeping global uniqueness and no coordination between nodes.</li>
+<li><strong>NanoID is random</strong> by default, so it has the same locality problem as UUIDv4 — but only 21 bytes of it. Libraries offer a custom alphabet if you want a sortable prefix.</li>
+</ul>
+
+<h2>Sort order and "created at"</h2>
+<table>
+<thead><tr><th>Need</th><th>UUIDv4</th><th>UUIDv7</th><th>NanoID</th></tr></thead>
+<tbody>
+<tr><td>Lexicographic order = creation order</td><td>No</td><td>Yes (within the same millisecond, mostly)</td><td>No</td></tr>
+<tr><td>Index-friendly inserts</td><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><td>Safe to expose in URLs</td><td>Yes</td><td>Yes, but leaks creation time</td><td>Yes</td></tr>
+<tr><td>Readable / dictatable</td><td>Poor (36 chars, hyphen groups help)</td><td>Poor</td><td>Better (shorter)</td></tr>
+</tbody></table>
+<p>If you want a "created at" column, keep one. Deriving creation time from an ID is convenient in logs, but it also means anyone holding an ID knows roughly when the record was made — acceptable for most apps, a privacy consideration for some.</p>
+
+<h2>Language support in practice</h2>
+<pre><code>// Node
+import { randomUUID } from 'node:crypto';        // v4
+import { nanoid } from 'nanoid';                 // NanoID
+import { uuidv7 } from 'uuidv7';                 // v7
+
+// Python
+import uuid; uuid.uuid4()                        # v4
+from nanoid import generate                      # NanoID
+from uuid6 import uuid7                          # v7 (backport package)
+
+// Postgres
+gen_random_uuid()                                -- v4 (pgcrypto/pg13+)
+-- v7: no built-in before PG18; use an extension such as pg_uuidv7</code></pre>
+<p>UUIDv7's standardisation (RFC 9562, 2024) means support is arriving everywhere, but check your database and ORM before committing: some ORMs still assume the <code>uuid</code> type is random and store it as text.</p>
+
+<h2>Which one to choose</h2>
+<ul>
+<li><strong>Public-facing IDs in URLs, small tables, prototypes:</strong> UUIDv4. Universally supported, zero setup, and any leak reveals nothing.</li>
+<li><strong>Primary keys for high-volume, insert-heavy tables:</strong> UUIDv7. You get the index behaviour of a sequence with the uniqueness of a UUID.</li>
+<li><strong>URLs, short links, user-visible references:</strong> NanoID. 21 characters instead of 36 matters when a person reads it aloud or types it into a form.</li>
+<li><strong>Never:</strong> sequential integers for anything a user can enumerate, unless authorisation checks are airtight on every endpoint.</li>
+</ul>
+
+<h2>Migration notes</h2>
+<ol>
+<li>Add a new <code>uuid</code> column, backfill in batches, then swap the primary key in a separate deploy. Do not try to change a primary key type in place on a large table.</li>
+<li>Keep the old ID as an alias for at least one release so external links and cached URLs keep working.</li>
+<li>Watch foreign keys: every reference must move together, and indexes must be rebuilt.</li>
+<li>Test on a copy with production-sized data. The failure mode of a bad ID migration is a locked table, not a wrong answer.</li>
+</ol>
+
+<h2>FAQ</h2>
+<h3>Is a UUID guaranteed unique?</h3>
+<p>No, it is probabilistic. With 122 random bits the probability of a collision across a billion IDs is around 10<sup>−19</sup> — far below the chance of a hardware failure corrupting the write, so in practice it is treated as unique.</p>
+<h3>Can I shorten a UUID?</h3>
+<p>You can render the same 128 bits in Base62 or Base64URL and get 22 characters instead of 36. That is a presentation change; it does not reduce the bits or the collision odds.</p>
+<h3>Does NanoID replace UUID everywhere?</h3>
+<p>No. UUID is a standard with database types, tooling and a specification behind it. NanoID is a library format — excellent for URLs, less convenient for databases that have a native <code>uuid</code> column.</p>
+<h3>Are UUIDv7 IDs safe to expose?</h3>
+<p>They do not leak the record's contents, but they do leak approximate creation time and are guessable within a millisecond range. That is fine for public records and worth thinking about for anything sensitive.</p>
+<h3>What about ULID?</h3>
+<p>ULID is the same idea as UUIDv7 — 48-bit timestamp plus randomness, in Crockford Base32, 26 characters, lexicographically sortable. It is a reasonable alternative if your stack has better ULID support than UUIDv7.</p>
+<p>To generate IDs without installing anything, the <a href="/ko/tools/uuid-generator/">HandyToolkit UUID generator</a> creates v4 values in the browser using <code>crypto.getRandomValues</code>, so the IDs never touch a server.</p>

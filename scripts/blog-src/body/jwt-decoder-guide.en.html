@@ -1,0 +1,80 @@
+<p>A JWT is three Base64URL strings joined by dots. Decoding one takes about two lines of code and no secret, which is exactly why decoding is not the same as trusting it. This guide separates the two operations, shows what each part actually proves, and covers the checks that catch most real-world JWT bugs — the <code>alg: none</code> bypass, an unchecked <code>aud</code>, and a clock skew that logs everyone out at midnight.</p>
+
+<h2>The three parts</h2>
+<pre><code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9 . eyJzdWIiOiIxMjMiLCJleHAiOjE3NzAwMDAwMDB9 . 4kq3...</code></pre>
+<table>
+<thead><tr><th>Part</th><th>Contains</th><th>Who can read it</th><th>Protected by the signature</th></tr></thead>
+<tbody>
+<tr><td>Header</td><td><code>alg</code>, <code>typ</code>, <code>kid</code></td><td>anyone</td><td>yes</td></tr>
+<tr><td>Payload</td><td>claims: <code>sub</code>, <code>exp</code>, <code>iat</code>, roles…</td><td>anyone</td><td>yes</td></tr>
+<tr><td>Signature</td><td>HMAC or RSA/ECDSA signature over header+payload</td><td>anyone</td><td>—</td></tr>
+</tbody></table>
+
+<p>Decoding the middle part of almost any JWT you receive returns readable JSON — emails, user IDs, plan names, sometimes a full name. That is by design: the payload is encoded, not encrypted. It is a signed envelope, like a postcard in a tamper-evident bag, not a sealed letter.</p>
+
+<h3>Why Base64URL and not Base64</h3>
+<p>Standard Base64 uses <code>+</code> and <code>/</code>, both legal in a URL path but awkward in query strings, and <code>=</code> padding that gets mangled when pasted. JWT uses Base64URL: <code>+</code>→<code>-</code>, <code>/</code>→<code>_</code>, padding dropped. So a token is safe to put in a URL, a cookie or an <code>Authorization: Bearer</code> header without extra escaping.</p>
+
+<h2>What the signature proves — and only that</h2>
+<p>A valid signature proves three things: the payload was signed by someone holding the key, nothing in header or payload changed after signing, and the algorithm in the header is the one that was used. It proves <em>nothing</em> about whether the claims are true, current, or intended for your service. Those are separate checks you have to write.</p>
+
+<blockquote>A decoded JWT is user input. Treat its claims with the same suspicion as a query parameter until the signature and the claim rules have both passed.</blockquote>
+
+<h2>Check 1: the algorithm must be pinned</h2>
+<p>The <code>alg: none</code> attack is older than most of the frameworks it still breaks. If the verifier trusts the header's <code>alg</code> field, an attacker changes it to <code>none</code>, deletes the signature, and some libraries accept the token as valid.</p>
+<pre><code>// vulnerable: algorithm comes from the token
+jwt.verify(token, secret);                 // jsonwebtoken &lt; 9 defaulted to permissive
+jwt.decode(token, { complete: true }).header.alg;
+
+// fixed: allow exactly the algorithms you issue
+jwt.verify(token, secret, { algorithms: ['HS256'] });   // Node / jsonwebtoken
+jose.jwtVerify(token, key, { algorithms: ['RS256'] });  // jose
+PyJWT: jwt.decode(token, key, algorithms=['RS256'])      // python-jose / PyJWT</code></pre>
+<p>The related trick is an algorithm-confusion attack: a token signed with HMAC but verified as RSA, where the public key is used as the HMAC secret. Pinning the algorithm closes both.</p>
+
+<h2>Check 2: expiry, not-before, and clock skew</h2>
+<p><code>exp</code> (expiry) and <code>nbf</code> (not before) are Unix timestamps in seconds. Three practical issues:</p>
+<ul>
+<li><strong>Clock skew.</strong> Servers drift by seconds. Allow 30–60 seconds of leeway rather than failing at the boundary.</li>
+<li><strong>Missing <code>exp</code>.</strong> A token without an expiry is valid forever. If your issuer allows it, a leaked token never dies.</li>
+<li><strong>Expiry is not revocation.</strong> A stolen token remains valid until <code>exp</code> even after a logout. For anything sensitive, keep short access-token lifetimes (5–15 minutes) and pair them with a refresh token you can revoke.</li>
+</ul>
+
+<h2>Check 3: audience and issuer</h2>
+<p>A token minted for service A should not be accepted by service B. If two internal services share signing keys and neither checks <code>aud</code>, a low-privilege token from one becomes a credential for the other. Check <code>iss</code> the same way: if you accept tokens from multiple issuers, the issuer claim tells you which key set to use — and you must reject tokens whose <code>iss</code> does not match the key that verified them.</p>
+
+<h2>Check 4: key rotation and <code>kid</code></h2>
+<p>The header's <code>kid</code> names which key signed the token. Two rules keep rotation safe: never fetch a key URL from the <code>kid</code> value (that turns the header into an SSRF vector), and never fall back to "try every key" in production. Load your key set from a fixed location, select by <code>kid</code>, and reject unknown values.</p>
+
+<h2>Debugging a token without leaking it</h2>
+<ul>
+<li><strong>Decode in the browser, not in a log.</strong> Pasting a production token into a chat, a ticket or a screenshot is a credential leak; the payload is readable to anyone who sees it.</li>
+<li><strong>Check the timestamps in a readable form.</strong> <code>exp 1770000000</code> is 2026-02-02 05:20 UTC. Compare against your server's clock, not your laptop's.</li>
+<li><strong>Compare the signature input exactly.</strong> The signature is over <code>base64url(header) + "." + base64url(payload)</code> — the original text, not the re-serialised JSON. Re-encoding JSON can reorder keys and produce a signature mismatch that looks like a wrong key.</li>
+<li><strong>Look at the whole chain.</strong> Most "invalid token" reports are one of: wrong key, wrong algorithm, clock skew, a proxy stripping the <code>Authorization</code> header, or a client that stored the token with quotes around it.</li>
+</ul>
+
+<h2>Design rules that prevent most incidents</h2>
+<table>
+<thead><tr><th>Rule</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Keep access tokens short-lived (5–15 min)</td><td>Limits the damage of a leaked token without a revocation list</td></tr>
+<tr><td>Put nothing secret in the payload</td><td>It is readable by anyone who holds the token</td></tr>
+<tr><td>Store tokens in httpOnly, Secure cookies for browsers</td><td>localStorage is readable by any script on the page</td></tr>
+<tr><td>Pin the algorithm on every verify call</td><td>Blocks <code>alg: none</code> and confusion attacks</td></tr>
+<tr><td>Validate <code>iss</code>, <code>aud</code>, <code>exp</code>, <code>nbf</code></td><td>A signature alone does not say the token is for you or still valid</td></tr>
+<tr><td>Never accept a token from a URL parameter</td><td>It ends up in referrer headers, logs and browser history</td></tr>
+</tbody></table>
+
+<h2>FAQ</h2>
+<h3>Can I decrypt a JWT to see the payload?</h3>
+<p>There is nothing to decrypt — the payload is Base64URL-encoded plaintext. Splitting the token and decoding the second segment returns the JSON. Only JWE (encrypted JWTs, five segments) hides the payload.</p>
+<h3>Is it safe to paste a JWT into an online decoder?</h3>
+<p>Only for tokens you generated yourself or that are already dead. A decoder that runs entirely in your browser sends nothing, but you cannot verify that from the outside — and a valid token pasted anywhere is a live credential.</p>
+<h3>Why does my token work in Postman but not in the browser?</h3>
+<p>Usually CORS: the <code>Authorization</code> header triggers a preflight, and the server does not answer <code>OPTIONS</code>. The token itself is fine.</p>
+<h3>Should I use JWT for sessions at all?</h3>
+<p>For a single web app, a server-side session in a cookie is simpler and revocable. JWTs pay off when several services must validate the same token without a shared session store — and then short lifetimes plus refresh tokens are mandatory.</p>
+<h3>What does "invalid signature" with a correct secret mean?</h3>
+<p>Encoding: the secret is often Base64 in config and used as a raw string, or the payload was re-serialised before verifying. Verify against the original compact string.</p>
+<p>To inspect a token, use the <a href="/ko/tools/jwt-decoder/">HandyToolkit JWT decoder</a> — it decodes header and payload locally in the browser and shows <code>exp</code>/<code>iat</code> as readable dates. It cannot and does not verify signatures, which is the point.</p>
