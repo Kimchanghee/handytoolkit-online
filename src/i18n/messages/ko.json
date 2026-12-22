@@ -71,12 +71,18 @@
     "reset": "초기화",
     "free": "무료",
     "noSignup": "회원가입 없음",
-    "browserOnly": "브라우저에서만 처리"
+    "browserOnly": "브라우저에서만 처리",
+    "faq": "자주 묻는 질문",
+    "jwtSignatureNote": "서명 검증은 서버 사이드에서만 가능 (HMAC 키 또는 RSA 공개키 필요)."
   },
   "footer": {
+    "about": "소개",
     "privacy": "개인정보 처리방침",
+    "methodology": "계산 기준과 한계",
     "terms": "이용약관",
     "contact": "문의",
+    "tools": "도구 목록",
+    "blog": "블로그",
     "rights": "© 2026 HandyTools. All rights reserved."
   }
 }

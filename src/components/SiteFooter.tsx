@@ -1,17 +1,23 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { defaultLocale } from '@/i18n/config';
 
 export default function SiteFooter({ locale }: { locale: string }) {
+  const t = useTranslations('footer');
+  // Legal and methodology pages exist in Korean only; the static blog has its own root for English.
+  const legal = `/${defaultLocale}`;
+  const blog = locale === defaultLocale ? `/${locale}/blog` : '/blog/';
   return (
     <footer className="border-t bg-white py-8">
       <div className="container mx-auto max-w-6xl px-4 text-center text-sm text-slate-500">
         <nav aria-label="Footer" className="mb-3 flex flex-wrap justify-center gap-x-5 gap-y-2">
-          <a href="/about/" className="hover:text-slate-900">소개</a>
-          <Link href={`/${locale}/privacy`} className="hover:text-slate-900">개인정보 처리방침</Link>
-          <Link href={`/${locale}/methodology`} className="hover:text-slate-900">계산 기준과 한계</Link>
-          <Link href={`/${locale}/terms`} className="hover:text-slate-900">이용약관</Link>
-          <Link href={`/${locale}/contact`} className="hover:text-slate-900">문의</Link>
-          <Link href={`/${locale}/tools`} className="hover:text-slate-900">도구 목록</Link>
-          <Link href={`/${locale}/blog`} className="hover:text-slate-900">블로그</Link>
+          <a href="/about/" className="hover:text-slate-900">{t('about')}</a>
+          <Link href={`${legal}/privacy`} className="hover:text-slate-900">{t('privacy')}</Link>
+          <Link href={`${legal}/methodology`} className="hover:text-slate-900">{t('methodology')}</Link>
+          <Link href={`${legal}/terms`} className="hover:text-slate-900">{t('terms')}</Link>
+          <Link href={`${legal}/contact`} className="hover:text-slate-900">{t('contact')}</Link>
+          <Link href={`/${locale}/tools`} className="hover:text-slate-900">{t('tools')}</Link>
+          <a href={blog} className="hover:text-slate-900">{t('blog')}</a>
         </nav>
         <p>© 2026 HandyTools. All rights reserved.</p>
       </div>

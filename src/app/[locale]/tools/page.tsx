@@ -28,7 +28,7 @@ function ToolsIndex({ locale }: { locale: string }) {
             HandyTools
           </Link>
           <Link href={`/${locale}`} className="text-sm text-slate-600 hover:text-slate-900">
-            홈
+            {t('nav.home')}
           </Link>
         </div>
       </header>

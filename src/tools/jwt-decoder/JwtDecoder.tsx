@@ -133,7 +133,7 @@ export default function JwtDecoder() {
           {result.signature || '...'}
         </code>
         <p className="mt-2 text-xs text-cyan-700">
-          서명 검증은 서버 사이드에서만 가능 (HMAC 키 또는 RSA 공개키 필요).
+          {t('jwtSignatureNote')}
         </p>
       </div>
     </div>

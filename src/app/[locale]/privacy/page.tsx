@@ -4,6 +4,10 @@ import PolicyPage from '@/components/PolicyPage';
 import { PRIVACY_KO } from '@/content/legal';
 import { CONTACT_EMAIL, ORG_ID, SEO_DATE, SITE, jsonLdScript } from '@/lib/seo';
 
+// Korean only: no English version of this page is published.
+export const dynamicParams = false;
+export const generateStaticParams = () => [{ locale: 'ko' }];
+
 interface Props { params: Promise<{ locale: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

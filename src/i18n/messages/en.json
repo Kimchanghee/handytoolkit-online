@@ -1,0 +1,88 @@
+{
+  "site": {
+    "name": "HandyTools",
+    "tagline": "The small tools you keep looking for, in one place",
+    "description": "Run JSON, JWT, Base64, QR, password, UUID, hash and color tools right in your browser. Free, no account."
+  },
+  "nav": {
+    "home": "Home",
+    "tools": "All tools",
+    "categories": "Categories",
+    "search": "Search tools"
+  },
+  "categories": {
+    "image": "Image",
+    "pdf": "PDF",
+    "text": "Text & Code",
+    "converter": "Converters",
+    "generator": "Generators",
+    "media": "Media",
+    "etc": "Other"
+  },
+  "tools": {
+    "json-format": {
+      "name": "JSON Formatter",
+      "description": "Check JSON syntax and pretty-print it with clean indentation.",
+      "cta": "Paste JSON"
+    },
+    "base64": {
+      "name": "Base64 Encoder/Decoder",
+      "description": "Encode text as Base64 or turn a Base64 string back into readable text.",
+      "cta": "Enter text"
+    },
+    "jwt-decode": {
+      "name": "JWT Decoder",
+      "description": "Read a JWT header and payload safely inside your browser.",
+      "cta": "Paste a JWT"
+    },
+    "qr-generate": {
+      "name": "QR Code Generator",
+      "description": "Turn a URL, text or Wi-Fi login into a QR code and download it as PNG or SVG.",
+      "cta": "Create a QR code"
+    },
+    "password-generate": {
+      "name": "Password Generator",
+      "description": "Create random passwords from a secure source, with the length and characters you choose.",
+      "cta": "Generate"
+    },
+    "uuid-generate": {
+      "name": "UUID Generator",
+      "description": "Create unique identifiers and copy them one at a time or all at once.",
+      "cta": "Generate UUIDs"
+    },
+    "hash-generate": {
+      "name": "Hash Generator",
+      "description": "Calculate MD5 and SHA hashes of text in your browser.",
+      "cta": "Calculate hashes"
+    },
+    "color-convert": {
+      "name": "Color Converter",
+      "description": "Convert between HEX, RGB and HSL and preview the color.",
+      "cta": "Enter a color"
+    }
+  },
+  "ui": {
+    "selectFile": "Choose a file",
+    "dropHere": "Drop a file here",
+    "processing": "Processing...",
+    "download": "Download",
+    "copy": "Copy",
+    "copied": "Copied",
+    "reset": "Reset",
+    "free": "Free",
+    "noSignup": "No account",
+    "browserOnly": "Runs in your browser",
+    "faq": "Frequently asked questions",
+    "jwtSignatureNote": "Signatures can only be verified on the server side (an HMAC secret or RSA public key is required)."
+  },
+  "footer": {
+    "about": "About",
+    "privacy": "Privacy (Korean)",
+    "methodology": "Methods and limits (Korean)",
+    "terms": "Terms (Korean)",
+    "contact": "Contact (Korean)",
+    "tools": "All tools",
+    "blog": "Blog",
+    "rights": "© 2026 HandyTools. All rights reserved."
+  }
+}

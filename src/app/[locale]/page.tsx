@@ -112,7 +112,7 @@ function HomeContent({ locale }: { locale: string }) {
           __html: jsonLdScript({
             '@context': 'https://schema.org',
             '@type': 'ItemList',
-            name: 'HandyTools 도구 목록',
+            name: `HandyTools ${t('nav.tools')}`,
             isPartOf: { '@id': SITE_ID },
             itemListElement: TOOLS.map((tool, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/${locale}/tools/${tool.slug}`, name: t(`tools.${tool.id}.name`) })),
           }),

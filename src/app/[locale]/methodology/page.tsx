@@ -3,6 +3,10 @@ import { setRequestLocale } from 'next-intl/server';
 import PolicyPage from '@/components/PolicyPage';
 import { CONTACT_EMAIL, ORG_ID, SITE, jsonLdScript } from '@/lib/seo';
 
+// Korean only: no English version of this page is published.
+export const dynamicParams = false;
+export const generateStaticParams = () => [{ locale: 'ko' }];
+
 interface Props { params: Promise<{ locale: string }> }
 
 const UPDATED = '2026-12-04';
