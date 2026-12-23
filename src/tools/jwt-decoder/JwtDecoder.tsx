@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 const SAMPLE_JWT =
@@ -28,6 +28,9 @@ function annotateClaim(key: string, value: any): string {
 export default function JwtDecoder() {
   const t = useTranslations('ui');
   const [token, setToken] = useState(SAMPLE_JWT);
+  // Dates use the visitor's time zone, which the prerendered HTML cannot know; show them only after mount.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const [copiedSection, setCopiedSection] = useState<string | null>(null);
 
   const result = useMemo(() => {
@@ -95,7 +98,7 @@ export default function JwtDecoder() {
         >
           {expCheck.isExpired
             ? `⚠️ Token expired ${formatMs(-expCheck.remainingMs)} ago`
-            : `✓ Token valid (expires in ${formatMs(expCheck.remainingMs)})`}
+            : `✓ Not expired (expires in ${formatMs(expCheck.remainingMs)})`}
         </div>
       )}
 
@@ -113,7 +116,7 @@ export default function JwtDecoder() {
           data={result.payload}
           onCopy={() => copy(JSON.stringify(result.payload, null, 2), 'payload')}
           copied={copiedSection === 'payload'}
-          annotate={annotateClaim}
+          annotate={mounted ? annotateClaim : undefined}
         />
       </div>
 

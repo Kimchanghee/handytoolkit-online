@@ -6,11 +6,23 @@
       "title_ko": "2026년에 정말 강한 비밀번호란 무엇인가 — 길이, 엔트로피, 유출 검사",
       "desc": "Crack-time math, passphrases vs symbols, breach checks and 2FA: a practical password guide with real numbers and a step-by-step checklist.",
       "desc_ko": "해독 시간 계산, 문구형 비밀번호, 유출 검사, 2단계 인증까지 — 실제 수치와 점검 목록으로 정리한 비밀번호 실전 가이드.",
-      "keywords": ["password generator", "strong password", "password entropy", "passphrase", "2FA", "비밀번호 생성기", "안전한 비밀번호"],
+      "keywords": [
+        "password generator",
+        "strong password",
+        "password entropy",
+        "passphrase",
+        "2FA",
+        "비밀번호 생성기",
+        "안전한 비밀번호"
+      ],
       "date": "2026-12-09",
-      "updated": "2026-12-09",
+      "updated": "2026-12-24",
       "read": 8,
-      "read_ko": 8
+      "read_ko": 8,
+      "seo_title": "Strong Password Guide: Length, Entropy and Breach Checks",
+      "seo_title_ko": "강한 비밀번호 만드는 법: 길이·엔트로피·유출 검사 | HandyToolkit",
+      "answer": "A strong password is long, random, used on one site only, and not in a known breach list. Length adds more strength than forced symbols: 16 random characters from a password manager, plus 2FA, covers most accounts.",
+      "answer_ko": "강한 비밀번호는 길고, 무작위이며, 한 사이트에서만 쓰고, 유출 목록에 없는 비밀번호입니다. 특수문자를 억지로 넣는 것보다 길이가 더 효과적이며, 비밀번호 관리자가 만든 16자 무작위 값에 2단계 인증을 더하면 대부분의 계정에 충분합니다."
     },
     {
       "slug": "json-formatter-tutorial",
@@ -18,11 +30,22 @@
       "title_ko": "JSON 포맷터 사용법 — 멀쩡해 보이는 JSON을 깨뜨리는 9가지 오류",
       "desc": "Trailing commas, single quotes, BOM and duplicate keys: every common JSON parse error with a before/after example, plus how to format large files safely.",
       "desc_ko": "쉼표, 작은따옴표, BOM, 중복 키까지. 자주 나는 JSON 파싱 오류를 전후 예시로 정리하고, 큰 파일을 안전하게 포맷하는 방법을 설명합니다.",
-      "keywords": ["json formatter", "json validator", "json.parse error", "jsonl", "JSON 포맷터", "JSON 검사"],
+      "keywords": [
+        "json formatter",
+        "json validator",
+        "json.parse error",
+        "jsonl",
+        "JSON 포맷터",
+        "JSON 검사"
+      ],
       "date": "2026-12-09",
-      "updated": "2026-12-09",
+      "updated": "2026-12-24",
       "read": 9,
-      "read_ko": 8
+      "read_ko": 8,
+      "seo_title": "JSON Formatter Tutorial: Fix 9 Common JSON Parse Errors",
+      "seo_title_ko": "JSON 포맷터 사용법: 자주 나는 파싱 오류 9가지 | HandyToolkit",
+      "answer": "Most JSON parse errors come from a trailing comma, single quotes, smart quotes, comments or a hidden BOM. Paste the text into a formatter, go to the first reported position, and fix that error before looking at later ones.",
+      "answer_ko": "JSON 파싱 오류는 대부분 마지막 쉼표, 작은따옴표, 스마트 따옴표, 주석, 보이지 않는 BOM 때문에 생깁니다. 포맷터에 붙여넣고 가장 먼저 표시된 위치부터 고친 뒤 다시 검사하세요."
     },
     {
       "slug": "jwt-decoder-guide",
@@ -30,11 +53,22 @@
       "title_ko": "JWT 안전하게 디코딩하기 — header·payload·signature가 실제로 증명하는 것",
       "desc": "Anyone can decode a JWT; only a key can verify it. Learn the three parts, the alg:none attack, exp/aud/iss checks, and how to debug tokens without leaking them.",
       "desc_ko": "JWT는 누구나 디코딩할 수 있지만 검증은 키를 가진 쪽만 할 수 있습니다. 세 부분의 의미, alg:none 공격, exp/aud/iss 검사, 토큰 유출 없이 디버깅하는 법.",
-      "keywords": ["jwt decoder", "jwt verification", "alg none", "jwt expiry", "JWT 디코더", "토큰 검증"],
+      "keywords": [
+        "jwt decoder",
+        "jwt verification",
+        "alg none",
+        "jwt expiry",
+        "JWT 디코더",
+        "토큰 검증"
+      ],
       "date": "2026-12-09",
-      "updated": "2026-12-09",
+      "updated": "2026-12-24",
       "read": 9,
-      "read_ko": 8
+      "read_ko": 8,
+      "seo_title": "JWT Decoder Guide: Decode Safely and Verify Correctly",
+      "seo_title_ko": "JWT 디코딩 가이드: 안전하게 읽고 제대로 검증하기 | HandyToolkit",
+      "answer": "Decoding a JWT only reads it; anyone can do that without a key. A token is trustworthy only after your server verifies the signature with the expected algorithm and checks exp, aud and iss.",
+      "answer_ko": "JWT 디코딩은 내용을 읽는 것일 뿐이며 키 없이 누구나 할 수 있습니다. 서버가 정해진 알고리즘으로 서명을 검증하고 exp·aud·iss를 확인한 뒤에만 그 토큰을 믿을 수 있습니다."
     },
     {
       "slug": "base64-encoding-explained",
@@ -42,11 +76,22 @@
       "title_ko": "Base64 완전 이해 — 33% 커지는 이유, 쓰면 안 되는 경우, URL-safe 변형",
       "desc": "Base64 is an encoding, never encryption. Work through the 6-bit math, padding, data URLs, MIME attachments and the three mistakes that leak data or break APIs.",
       "desc_ko": "Base64는 암호화가 아니라 인코딩입니다. 6비트 계산, 패딩, data URL, MIME 첨부, 그리고 데이터를 망치는 세 가지 실수를 예제로 풀어봅니다.",
-      "keywords": ["base64 encoder", "base64 decoder", "url safe base64", "data uri", "Base64 인코딩", "Base64 디코딩"],
+      "keywords": [
+        "base64 encoder",
+        "base64 decoder",
+        "url safe base64",
+        "data uri",
+        "Base64 인코딩",
+        "Base64 디코딩"
+      ],
       "date": "2026-12-09",
-      "updated": "2026-12-09",
+      "updated": "2026-12-24",
       "read": 8,
-      "read_ko": 8
+      "read_ko": 8,
+      "seo_title": "Base64 Encoding Explained: Why It Grows 33% and URL-Safe",
+      "seo_title_ko": "Base64 인코딩 설명: 33% 커지는 이유와 URL-safe | HandyToolkit",
+      "answer": "Base64 turns every 3 bytes into 4 text characters, so the output is about 33% larger. It is an encoding, not encryption: anyone can reverse it. Use the URL-safe variant (- and _ instead of + and /) in URLs.",
+      "answer_ko": "Base64는 3바이트를 문자 4개로 바꾸므로 결과가 약 33% 커집니다. 암호화가 아니라 인코딩이라 누구나 되돌릴 수 있으며, URL에는 +와 / 대신 -와 _를 쓰는 URL-safe 변형을 사용합니다."
     },
     {
       "slug": "uuid-vs-nanoid-comparison",
@@ -54,11 +99,22 @@
       "title_ko": "UUID vs NanoID — 데이터베이스가 대신 결정하기 전에 고르는 법",
       "desc": "UUIDv4, UUIDv7 and NanoID compared on collision risk, storage, index locality and sort order, with code for Node, Python and Postgres.",
       "desc_ko": "UUIDv4·UUIDv7·NanoID를 충돌 확률, 저장 크기, 인덱스 지역성, 정렬 순서로 비교하고 Node·Python·Postgres 예제를 정리했습니다.",
-      "keywords": ["uuid generator", "nanoid", "uuid v7", "unique id", "UUID 생성기", "고유 ID"],
+      "keywords": [
+        "uuid generator",
+        "nanoid",
+        "uuid v7",
+        "unique id",
+        "UUID 생성기",
+        "고유 ID"
+      ],
       "date": "2026-12-09",
-      "updated": "2026-12-09",
+      "updated": "2026-12-24",
       "read": 8,
-      "read_ko": 8
+      "read_ko": 8,
+      "seo_title": "UUID vs NanoID: Collisions, Size, Sorting and Indexes",
+      "seo_title_ko": "UUID vs NanoID 비교: 충돌 확률·크기·정렬·인덱스 | HandyToolkit",
+      "answer": "Use UUIDv7 for database primary keys because it sorts by creation time and keeps inserts together in the index. Use NanoID for short public IDs in URLs, and UUIDv4 when the ID must not reveal when it was created.",
+      "answer_ko": "데이터베이스 기본 키에는 생성 시간순으로 정렬되어 인덱스 삽입이 모이는 UUIDv7이 알맞습니다. URL에 쓰는 짧은 공개 ID에는 NanoID, 생성 시각을 드러내면 안 되는 ID에는 UUIDv4를 쓰세요."
     }
   ]
 }

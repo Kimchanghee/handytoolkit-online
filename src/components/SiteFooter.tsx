@@ -6,7 +6,7 @@ export default function SiteFooter({ locale }: { locale: string }) {
   const t = useTranslations('footer');
   // Legal and methodology pages exist in Korean only; the static blog has its own root for English.
   const legal = `/${defaultLocale}`;
-  const blog = locale === defaultLocale ? `/${locale}/blog` : '/blog/';
+  const blog = locale === defaultLocale ? `/${locale}/blog/` : '/blog/';
   return (
     <footer className="border-t bg-white py-8">
       <div className="container mx-auto max-w-6xl px-4 text-center text-sm text-slate-500">

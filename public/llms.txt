@@ -1,29 +1,38 @@
 # HandyToolkit
 
-> HandyToolkit (handytoolkit.online) offers free browser-based developer and productivity tools in Korean: JSON formatter, JWT decoder, Base64, QR code, password, UUID, hash and color converter. All processing happens in the browser.
+> HandyToolkit (handytoolkit.online) offers free browser-based developer and productivity tools in Korean and English: JSON formatter, JWT decoder, Base64, QR code, password, UUID, hash and color converter. All processing happens in the browser.
 
 ## Core pages
 
-- [Tool list](https://handytoolkit.online/ko/tools): all 8 tools with descriptions
-- [JSON formatter](https://handytoolkit.online/ko/tools/json-formatter): validate and pretty-print JSON
-- [Base64 encoder/decoder](https://handytoolkit.online/ko/tools/base64-encoder-decoder): encode and decode text
-- [JWT decoder](https://handytoolkit.online/ko/tools/jwt-decoder): read JWT header and claims (no signature verification)
-- [QR code generator](https://handytoolkit.online/ko/tools/qr-code-generator): URL, text, Wi-Fi to PNG/SVG
-- [Password generator](https://handytoolkit.online/ko/tools/password-generator): random passwords with chosen length and character classes
-- [UUID generator](https://handytoolkit.online/ko/tools/uuid-generator): v4, v7 and nil UUIDs
-- [Hash generator](https://handytoolkit.online/ko/tools/hash-generator): MD5, SHA-1, SHA-256, SHA-384, SHA-512
-- [Color converter](https://handytoolkit.online/ko/tools/color-converter): HEX, RGB, HSL
+- [Tool list](https://handytoolkit.online/ko/tools/): all 8 tools with descriptions
+- [JSON formatter](https://handytoolkit.online/ko/tools/json-formatter/): validate and pretty-print JSON
+- [Base64 encoder/decoder](https://handytoolkit.online/ko/tools/base64-encoder-decoder/): encode and decode text
+- [JWT decoder](https://handytoolkit.online/ko/tools/jwt-decoder/): read JWT header and claims (no signature verification)
+- [QR code generator](https://handytoolkit.online/ko/tools/qr-code-generator/): URL, text, Wi-Fi to PNG/SVG
+- [Password generator](https://handytoolkit.online/ko/tools/password-generator/): random passwords with chosen length and character classes
+- [UUID generator](https://handytoolkit.online/ko/tools/uuid-generator/): v4, v7 and nil UUIDs
+- [Hash generator](https://handytoolkit.online/ko/tools/hash-generator/): MD5, SHA-1, SHA-256, SHA-384, SHA-512
+- [Color converter](https://handytoolkit.online/ko/tools/color-converter/): HEX, RGB, HSL
 - [About](https://handytoolkit.online/about/): who runs the site and why
-- [Privacy](https://handytoolkit.online/ko/privacy): inputs stay in the browser; analytics, ads and affiliate links disclosed
-- [Terms](https://handytoolkit.online/ko/terms)
-- [Contact](https://handytoolkit.online/ko/contact): hello@handytoolkit.online
+- [Privacy](https://handytoolkit.online/ko/privacy/): inputs stay in the browser; analytics, ads and affiliate links disclosed
+- [Terms](https://handytoolkit.online/ko/terms/)
+- [Contact](https://handytoolkit.online/ko/contact/): hello@handytoolkit.online
+
+## English pages
+
+- [Tool list in English](https://handytoolkit.online/en/tools/): the same 8 tools; replace /ko/ with /en/ in any tool URL
+- [What Actually Makes a Password Strong in 2026 (Length, Entropy, and the Breach Test)](https://handytoolkit.online/blog/strong-password-tips/): A strong password is long, random, used on one site only, and not in a known breach list. Length adds more strength than forced symbols: 16 random characters from a password manager, plus 2FA, covers most accounts.
+- [JSON Formatter Tutorial: The 9 Errors That Break Valid-Looking JSON](https://handytoolkit.online/blog/json-formatter-tutorial/): Most JSON parse errors come from a trailing comma, single quotes, smart quotes, comments or a hidden BOM. Paste the text into a formatter, go to the first reported position, and fix that error before looking at later ones.
+- [Decoding a JWT Safely: What header, payload and signature Really Prove](https://handytoolkit.online/blog/jwt-decoder-guide/): Decoding a JWT only reads it; anyone can do that without a key. A token is trustworthy only after your server verifies the signature with the expected algorithm and checks exp, aud and iss.
+- [Base64 Explained: Why It Grows 33%, When It Is the Wrong Tool, and the URL-Safe Variant](https://handytoolkit.online/blog/base64-encoding-explained/): Base64 turns every 3 bytes into 4 text characters, so the output is about 33% larger. It is an encoding, not encryption: anyone can reverse it. Use the URL-safe variant (- and _ instead of + and /) in URLs.
+- [UUID vs NanoID: Pick the Right ID Before Your Database Does It for You](https://handytoolkit.online/blog/uuid-vs-nanoid-comparison/): Use UUIDv7 for database primary keys because it sorts by creation time and keeps inserts together in the index. Use NanoID for short public IDs in URLs, and UUIDv4 when the ID must not reveal when it was created.
 
 ## Data policy
 
 - Source: standard algorithms run locally in the browser; no external data feed.
 - Privacy: tool inputs and outputs are not sent to or stored by the site.
 - Advertising: pages can show third-party advertising (Adsterra) and affiliate links; they do not affect tool results.
-- Refresh: tool descriptions last reviewed 2026-10-13.
+- Refresh: tool descriptions last reviewed 2026-12-24.
 - Citation: cite as "HandyToolkit (handytoolkit.online)" with the tool page URL.
 
 ## Discovery

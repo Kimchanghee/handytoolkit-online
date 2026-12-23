@@ -2,7 +2,7 @@
 export const SITE = 'https://handytoolkit.online';
 export const ORG_ID = `${SITE}/#organization`;
 export const SITE_ID = `${SITE}/#website`;
-export const SEO_DATE = '2026-10-13';
+export const SEO_DATE = '2026-12-24';
 export const CONTACT_EMAIL = 'hello@handytoolkit.online';
 
 export interface ToolSeo {
@@ -222,6 +222,13 @@ export const HOME_SEO_EN = {
   description:
     'Free JSON formatter, JWT decoder, Base64, QR code, password, UUID, SHA-256 hash and color tools. No account needed, and everything runs in your browser.',
 };
+
+// Titles for /<locale>/tools. Without these the list page repeated the home title and pointed its canonical at the home page.
+export const TOOLS_SEO = {
+  ko: { title: '무료 온라인 도구 목록 8종 | JSON·Base64·JWT·QR·해시', description: '설치와 회원가입 없이 쓰는 개발자 도구 8종 목록입니다. JSON 정리, Base64 변환, JWT 확인, QR 코드, 비밀번호, UUID, 해시, 색상 변환 중 필요한 도구를 고르세요.' },
+  en: { title: 'All Free Online Developer Tools: JSON, Base64, JWT, QR', description: 'Browse all 8 HandyTools utilities by category: format JSON, convert Base64, read a JWT, make QR codes, passwords and UUIDs, hash text and convert colors.' },
+};
+export const toolsSeo = (locale: string) => (locale === 'en' ? TOOLS_SEO.en : TOOLS_SEO.ko);
 
 export const toolSeo = (locale: string, tool: string): ToolSeo | undefined => (locale === 'en' ? TOOL_SEO_EN : TOOL_SEO)[tool];
 export const homeSeo = (locale: string) => (locale === 'en' ? HOME_SEO_EN : HOME_SEO);

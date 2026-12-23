@@ -59,7 +59,7 @@ function HomeContent({ locale }: { locale: string }) {
             <span className="rounded-full bg-emerald-100 px-3 py-1 text-emerald-700">{t('ui.browserOnly')}</span>
           </div>
           <form
-            action={`/${locale}/tools`}
+            action={`/${locale}/tools/`}
             className="mx-auto mt-8 flex max-w-2xl flex-col gap-3 rounded-2xl border bg-white p-3 shadow-sm sm:flex-row"
           >
             <label className="sr-only" htmlFor="tool-search">
@@ -114,7 +114,7 @@ function HomeContent({ locale }: { locale: string }) {
             '@type': 'ItemList',
             name: `HandyTools ${t('nav.tools')}`,
             isPartOf: { '@id': SITE_ID },
-            itemListElement: TOOLS.map((tool, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/${locale}/tools/${tool.slug}`, name: t(`tools.${tool.id}.name`) })),
+            itemListElement: TOOLS.map((tool, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/${locale}/tools/${tool.slug}/`, name: t(`tools.${tool.id}.name`) })),
           }),
         }}
       />

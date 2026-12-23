@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: { absolute: seo.title },
       description: seo.description,
-      alternates: { canonical: `/${locale}/tools/${tool}`, languages: Object.fromEntries(locales.map((l) => [l, `/${l}/tools/${tool}`])) },
+      alternates: { canonical: `/${locale}/tools/${tool}`, languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}/tools/${tool}`])), 'x-default': `/en/tools/${tool}` } },
       openGraph: { title: seo.title, description: seo.description, url: `${baseUrl}/${locale}/tools/${tool}`, type: 'website', images: [{ url: "/og-image.png", width: 1200, height: 630, type: "image/png", alt: locale === 'ko' ? 'HandyTools - 무료 온라인 도구 모음' : 'HandyTools - free online tools' }] },
       twitter: { card: 'summary_large_image', title: seo.title, description: seo.description, images: [{ url: "/og-image.png", alt: locale === 'ko' ? 'HandyTools - 무료 온라인 도구 모음' : 'HandyTools - free online tools' }] },
     };
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: {
       canonical: `/${locale}/tools/${tool}`,
-      languages: Object.fromEntries(locales.map((l) => [l, `/${l}/tools/${tool}`])),
+      languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}/tools/${tool}`])), 'x-default': `/en/tools/${tool}` },
     },
     openGraph: { title: name, description, url: `${baseUrl}/${locale}/tools/${tool}`, images: [{ url: "/og-image.png", width: 1200, height: 630, type: "image/png", alt: locale === 'ko' ? 'HandyTools - 무료 온라인 도구 모음' : 'HandyTools - free online tools' }] },
     twitter: { card: 'summary_large_image', title: name, description, images: [{ url: "/og-image.png", alt: locale === 'ko' ? 'HandyTools - 무료 온라인 도구 모음' : 'HandyTools - free online tools' }] },
@@ -167,13 +167,13 @@ export default async function ToolPage({ params }: Props) {
   } catch {}
 
   const seo = toolSeo(locale, tool);
-  const pageUrl = `${SITE}/${locale}/tools/${tool}`;
+  const pageUrl = `${SITE}/${locale}/tools/${tool}/`;
   const ld = seo ? {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'SoftwareApplication', '@id': `${pageUrl}#app`, name: toolName, url: pageUrl, description: seo.description, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)', inLanguage: locale, isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }, isPartOf: { '@id': SITE_ID }, publisher: { '@id': ORG_ID }, dateModified: SEO_DATE },
       { '@type': 'FAQPage', '@id': `${pageUrl}#faq`, url: pageUrl, inLanguage: locale, mainEntity: seo.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-      { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'HandyTools', item: `${SITE}/${locale}` }, { '@type': 'ListItem', position: 2, name: t('nav.tools'), item: `${SITE}/${locale}/tools` }, { '@type': 'ListItem', position: 3, name: toolName, item: pageUrl } ] },
+      { '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'HandyTools', item: `${SITE}/${locale}/` }, { '@type': 'ListItem', position: 2, name: t('nav.tools'), item: `${SITE}/${locale}/tools/` }, { '@type': 'ListItem', position: 3, name: toolName, item: pageUrl } ] },
     ],
   } : null;
 
