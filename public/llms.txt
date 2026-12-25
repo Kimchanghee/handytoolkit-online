@@ -32,7 +32,7 @@
 - Source: standard algorithms run locally in the browser; no external data feed.
 - Privacy: tool inputs and outputs are not sent to or stored by the site.
 - Advertising: pages can show third-party advertising (Adsterra) and affiliate links; they do not affect tool results.
-- Refresh: tool descriptions last reviewed 2026-12-24.
+- Refresh: tool descriptions last reviewed 2026-12-25.
 - Citation: cite as "HandyToolkit (handytoolkit.online)" with the tool page URL.
 
 ## Discovery

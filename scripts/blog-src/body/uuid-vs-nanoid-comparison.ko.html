@@ -78,4 +78,4 @@ gen_random_uuid()                                -- v4 (pgcrypto/pg13+)
 <p>레코드 내용은 드러나지 않지만 대략적인 생성 시각이 노출되고 같은 밀리초 범위에서는 추측이 가능합니다. 공개 레코드에는 문제없고, 민감한 데이터에서는 고려할 부분입니다.</p>
 <h3>ULID는 어떤가요?</h3>
 <p>UUIDv7과 같은 아이디어(48비트 타임스탬프 + 무작위)를 Crockford Base32로 표현한 26자 형식이며 사전순 정렬이 됩니다. 스택이 ULID를 더 잘 지원한다면 합리적인 대안입니다.</p>
-<p>아무것도 설치하지 않고 ID를 만들려면 <a href="/ko/tools/uuid-generator/">HandyToolkit UUID 생성기</a>가 브라우저의 <code>crypto.getRandomValues</code>로 v4 값을 만듭니다. ID가 서버로 전송되지 않습니다.</p>
+<p>아무것도 설치하지 않고 ID를 만들려면 <a href="/ko/tools/uuid-generator/">HandyToolkit UUID 생성기</a>가 브라우저의 <code>crypto.getRandomValues</code>로 v4와 v7 값을 만듭니다. ID가 서버로 전송되지 않습니다.</p>

@@ -16,7 +16,7 @@ SRC = HERE if os.path.exists(os.path.join(HERE, "posts.json")) else os.path.join
 PUB = "ca-pub-4490818204529253"
 SITE = "https://handytoolkit.online"
 
-CSS = """*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:#0a0a0a;color:#e5e5e5;line-height:1.75;font-size:17px}header{background:#141414;border-bottom:1px solid #262626;padding:1rem 0}nav{max-width:900px;margin:0 auto;padding:0 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem}.logo{color:#0ea5e9;font-weight:700;font-size:1.3rem;text-decoration:none}nav .links a{color:#cbd5e1;text-decoration:none;margin-left:1rem;font-size:.95rem}nav .links a:hover{color:#0ea5e9}main{max-width:760px;margin:0 auto;padding:3rem 1.5rem 4rem}h1{font-size:2.1rem;line-height:1.3;margin-bottom:1rem;color:#fff}h2{font-size:1.45rem;margin:2.4rem 0 .9rem;color:#0ea5e9;line-height:1.35}h3{font-size:1.12rem;margin:1.6rem 0 .5rem;color:#f1f5f9}p{margin-bottom:1.05rem;color:#d4d4d4}ul,ol{margin:0 0 1.1rem 1.35rem;color:#d4d4d4}li{margin-bottom:.45rem}a{color:#38bdf8}strong{color:#fff}code{background:#171717;border:1px solid #2a2a2a;border-radius:4px;padding:.1rem .35rem;font-size:.92em;color:#7dd3fc}pre{background:#111;border:1px solid #262626;border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.2rem}pre code{background:none;border:0;padding:0;color:#cbd5e1;font-size:.88rem;line-height:1.6}table{width:100%;border-collapse:collapse;margin:0 0 1.4rem;font-size:.92rem;display:block;overflow-x:auto}th,td{border:1px solid #2a2a2a;padding:.55rem .7rem;text-align:left;vertical-align:top}th{background:#171717;color:#fff;font-weight:600}blockquote{border-left:3px solid #0ea5e9;background:#111;padding:.8rem 1rem;margin:0 0 1.2rem;color:#cbd5e1}.answer{border-left:3px solid #0ea5e9;background:#111;padding:.8rem 1rem;margin:0 0 1.6rem}.answer p{margin:0;color:#f1f5f9}.meta{color:#8a8a8a;font-size:.9rem;margin-bottom:1.6rem}.meta a{color:#8a8a8a}.meta a:hover{color:#0ea5e9}.tags{margin-top:2.4rem;color:#777;font-size:.85rem}.related{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid #262626}.related h2{font-size:1.15rem;margin-top:0}.related ul{list-style:none;margin-left:0}.related li{margin-bottom:.6rem}.toc{background:#111;border:1px solid #262626;border-radius:8px;padding:1rem 1.2rem;margin-bottom:2rem}.toc p{font-weight:600;color:#fff;margin-bottom:.5rem}.toc ol{margin-bottom:0;font-size:.93rem}footer{background:#141414;border-top:1px solid #262626;padding:2rem 0;text-align:center;color:#8a8a8a;font-size:.88rem}footer a{color:#8a8a8a;margin:0 .6rem;text-decoration:none}footer a:hover{color:#0ea5e9}.posts{list-style:none;margin-left:0}.posts li{padding:1.2rem 0;border-bottom:1px solid #262626}.posts a.t{font-size:1.1rem;font-weight:600;text-decoration:none;color:#fff;display:block;margin-bottom:.35rem}.posts a.t:hover{color:#0ea5e9}.posts p{margin-bottom:.3rem;color:#a3a3a3;font-size:.94rem}@media(max-width:640px){h1{font-size:1.6rem}h2{font-size:1.25rem}main{padding:2rem 1.1rem 3rem}}"""
+CSS = """*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:#0a0a0a;color:#e5e5e5;line-height:1.75;font-size:17px}header{background:#141414;border-bottom:1px solid #262626;padding:1rem 0}nav{max-width:900px;margin:0 auto;padding:0 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem}.logo{color:#0ea5e9;font-weight:700;font-size:1.3rem;text-decoration:none}nav .links a{color:#cbd5e1;text-decoration:none;margin-left:1rem;font-size:.95rem}nav .links a:hover{color:#0ea5e9}main{max-width:760px;margin:0 auto;padding:3rem 1.5rem 4rem}h1{font-size:2.1rem;line-height:1.3;margin-bottom:1rem;color:#fff}h2{font-size:1.45rem;margin:2.4rem 0 .9rem;color:#0ea5e9;line-height:1.35}h3{font-size:1.12rem;margin:1.6rem 0 .5rem;color:#f1f5f9}p{margin-bottom:1.05rem;color:#d4d4d4}ul,ol{margin:0 0 1.1rem 1.35rem;color:#d4d4d4}li{margin-bottom:.45rem}a{color:#38bdf8}strong{color:#fff}code{background:#171717;border:1px solid #2a2a2a;border-radius:4px;padding:.1rem .35rem;font-size:.92em;color:#7dd3fc}pre{background:#111;border:1px solid #262626;border-radius:8px;padding:1rem;overflow-x:auto;margin:0 0 1.2rem}pre code{background:none;border:0;padding:0;color:#cbd5e1;font-size:.88rem;line-height:1.6}table{width:100%;border-collapse:collapse;margin:0 0 1.4rem;font-size:.92rem;display:block;overflow-x:auto}th,td{border:1px solid #2a2a2a;padding:.55rem .7rem;text-align:left;vertical-align:top}th{background:#171717;color:#fff;font-weight:600}blockquote{border-left:3px solid #0ea5e9;background:#111;padding:.8rem 1rem;margin:0 0 1.2rem;color:#cbd5e1}.answer{border-left:3px solid #0ea5e9;background:#111;padding:.8rem 1rem;margin:0 0 1.6rem}.answer p{margin:0;color:#f1f5f9}.cta{border:1px solid #0ea5e9;border-radius:8px;padding:1rem 1.2rem;margin:0 0 1.8rem}.cta p{margin:0}.cta a{font-weight:600}.meta{color:#8a8a8a;font-size:.9rem;margin-bottom:1.6rem}.meta a{color:#8a8a8a}.meta a:hover{color:#0ea5e9}.tags{margin-top:2.4rem;color:#777;font-size:.85rem}.related{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid #262626}.related h2{font-size:1.15rem;margin-top:0}.related ul{list-style:none;margin-left:0}.related li{margin-bottom:.6rem}.toc{background:#111;border:1px solid #262626;border-radius:8px;padding:1rem 1.2rem;margin-bottom:2rem}.toc p{font-weight:600;color:#fff;margin-bottom:.5rem}.toc ol{margin-bottom:0;font-size:.93rem}footer{background:#141414;border-top:1px solid #262626;padding:2rem 0;text-align:center;color:#8a8a8a;font-size:.88rem}footer a{display:inline-block;color:#8a8a8a;margin:0 .6rem;text-decoration:none}footer a:hover{color:#0ea5e9}.posts{list-style:none;margin-left:0}.posts li{padding:1.2rem 0;border-bottom:1px solid #262626}.posts a.t{font-size:1.1rem;font-weight:600;text-decoration:none;color:#fff;display:block;margin-bottom:.35rem}.posts a.t:hover{color:#0ea5e9}.posts p{margin-bottom:.3rem;color:#a3a3a3;font-size:.94rem}@media(max-width:640px){h1{font-size:1.6rem}h2{font-size:1.25rem}main{padding:2rem 1.1rem 3rem}}"""
 
 GA = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-3LYD80FR0D"></script>'
       "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3LYD80FR0D');</script>")
@@ -24,6 +24,27 @@ IMG = (f'<meta property="og:image" content="{SITE}/og-image.png"/><meta property
        f'<meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/>'
        f'<meta name="twitter:image" content="{SITE}/og-image.png"/>')
 ADS = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={PUB}" crossorigin="anonymous"></script>'
+
+
+# Tool names and one-line purpose for the call to action; order per post is "tools" in posts.json (main tool first).
+TOOLS = {
+    "json-formatter": {"en": ("JSON Formatter", "check syntax and pretty-print JSON"), "ko": ("JSON 포맷터", "JSON 문법 검사와 정리")},
+    "jwt-decoder": {"en": ("JWT Decoder", "read a token's header, claims and expiry"), "ko": ("JWT 디코더", "토큰의 헤더·클레임·만료 확인")},
+    "base64-encoder-decoder": {"en": ("Base64 Encoder/Decoder", "convert text both ways, including URL-safe"), "ko": ("Base64 인코더/디코더", "URL-safe를 포함한 양방향 텍스트 변환")},
+    "password-generator": {"en": ("Password Generator", "create random passwords and see their entropy"), "ko": ("비밀번호 생성기", "무작위 비밀번호 생성과 엔트로피 확인")},
+    "uuid-generator": {"en": ("UUID Generator", "create v4 and v7 IDs in bulk"), "ko": ("UUID 생성기", "v4·v7 식별자 여러 개 한 번에 생성")},
+    "hash-generator": {"en": ("Hash Generator", "calculate SHA-256, SHA-512 and MD5"), "ko": ("해시 생성기", "SHA-256·SHA-512·MD5 계산")},
+}
+
+
+def cta(post, lang):
+    (name, does), url = TOOLS[post["tools"][0]][lang], f'/{lang}/tools/{post["tools"][0]}/'
+    lead = "Try it now:" if lang == "en" else "바로 써 보기:"
+    return f'<div class="cta"><p>{lead} <a href="{url}">{H.escape(name)}</a> — {H.escape(does)}</p></div>'
+
+
+def tool_links(post, lang):
+    return "".join(f'<li><a href="/{lang}/tools/{s}/">{H.escape(TOOLS[s][lang][0])}</a> — {H.escape(TOOLS[s][lang][1])}</li>' for s in post["tools"])
 
 
 def localize(body, lang):
@@ -65,10 +86,10 @@ def footer(lang):
     if lang == "ko":
         return ('<footer><a href="/ko/">홈</a><a href="/ko/tools/">도구</a><a href="/ko/blog/">블로그</a>'
                 '<a href="/ko/privacy/">개인정보 처리방침</a><a href="/ko/terms/">이용약관</a>'
-                '<a href="/ko/contact/">문의</a><br/><br/>© 2026 handytoolkit.online</footer>')
+                '<a href="/ko/contact/">문의</a><a href="/ko/methodology/">계산 기준과 한계</a><a href="/about/">소개</a><br/><br/>© 2026 handytoolkit.online</footer>')
     return ('<footer><a href="/en/">Home</a><a href="/en/tools/">Tools</a><a href="/blog/">Blog</a>'
             '<a href="/ko/privacy/">Privacy</a><a href="/ko/terms/">Terms</a>'
-            '<a href="/ko/contact/">Contact</a><br/><br/>© 2026 handytoolkit.online</footer>')
+            '<a href="/ko/contact/">Contact</a><a href="/ko/methodology/">Methods (Korean)</a><a href="/about/">About</a><br/><br/>© 2026 handytoolkit.online</footer>')
 
 
 def article(post, lang, allposts):
@@ -92,7 +113,7 @@ def article(post, lang, allposts):
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + ("/en/" if lang == "en" else "/ko/")},
         {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + blogpath},
         {"@type": "ListItem", "position": 3, "name": t, "item": SITE + path}]}
-    rel = [p for p in allposts if p["slug"] != post["slug"]][:3]
+    rel = [p for p in allposts if p["slug"] != post["slug"]]
     rel_html = "".join(f'<li><a href="{("/blog/" if lang=="en" else "/ko/blog/")}{p["slug"]}/">'
                        f'{p["title"] if lang=="en" else p["title_ko"]}</a></li>' for p in rel)
     back = "Back to the blog" if lang == "en" else "블로그 목록"
@@ -131,8 +152,10 @@ def article(post, lang, allposts):
 <h1>{H.escape(t)}</h1>
 <p class="meta">{byline} · {read} · <a href="{alt}">{altlabel}</a></p>
 <div class="answer"><p><strong>{"Short answer:" if lang=="en" else "한 줄 답변:"}</strong> {H.escape(post["answer"] if lang=="en" else post["answer_ko"])}</p></div>
+{cta(post, lang)}
 {localize(post["body"][lang], lang)}
 <p class="tags">Tags: {H.escape(kw)}</p>
+<div class="related"><h2>{'Tools used in this guide' if lang=='en' else '이 글에서 쓰는 도구'}</h2><ul>{tool_links(post, lang)}</ul></div>
 <div class="related"><h2>{'Keep reading' if lang=='en' else '함께 읽기'}</h2><ul>{rel_html}</ul>
 <p style="margin-top:1rem"><a href="{blogpath}">← {back}</a></p></div>
 </main>

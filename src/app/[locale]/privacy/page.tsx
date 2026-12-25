@@ -12,10 +12,14 @@ interface Props { params: Promise<{ locale: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  const title = '개인정보 처리방침';
+  const description = 'HandyTools가 입력값, 방문 통계(Google Analytics), 광고와 제휴 링크를 어떻게 다루는지 안내합니다. 도구에 입력한 내용은 브라우저 밖으로 나가지 않습니다.';
   return {
-    title: '개인정보 처리방침 | HandyTools',
-    description: 'HandyTools가 입력값, 방문 통계(Google Analytics), 광고와 제휴 링크를 어떻게 다루는지 안내합니다. 도구에 입력한 내용은 브라우저 밖으로 나가지 않습니다.',
+    title,
+    description,
     alternates: { canonical: `/${locale}/privacy` },
+    openGraph: { title, description, url: `${SITE}/${locale}/privacy`, siteName: 'HandyTools', locale: 'ko_KR', type: 'website', images: [{ url: '/og-image.png', width: 1200, height: 630, type: 'image/png', alt: 'HandyTools - 무료 온라인 도구 모음' }] },
+    twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },
   };
 }
 

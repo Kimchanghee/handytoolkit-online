@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
+import { FaqSection, PostList, faqLd } from '@/components/Guide';
+import { listCopy, postLinks } from '@/content/site-faq';
 import SiteFooter from '@/components/SiteFooter';
 import ToolFilter from '@/components/ToolFilter';
 import { locales } from '@/i18n/config';
@@ -33,6 +35,7 @@ export default async function ToolsIndexPage({ params }: Props) {
 
 function ToolsIndex({ locale }: { locale: string }) {
   const t = useTranslations();
+  const copy = listCopy(locale);
   const activeCategories = Object.keys(CATEGORIES)
     .map((category) => ({ category, tools: getToolsByCategory(category as ToolCategory) }))
     .filter((section) => section.tools.length > 0);
@@ -51,8 +54,8 @@ function ToolsIndex({ locale }: { locale: string }) {
       </header>
 
       <section className="container mx-auto max-w-6xl px-4 py-10">
-        <h1 className="text-3xl font-bold tracking-tight">{t('nav.tools')}</h1>
-        <p className="mt-2 max-w-2xl text-slate-600">{t('site.description')}</p>
+        <h1 className="text-3xl font-bold tracking-tight">{copy.heading}</h1>
+        <p className="mt-2 max-w-2xl text-slate-600">{copy.intro}</p>
         <ToolFilter label={t('nav.search')} empty={locale === 'ko' ? '맞는 도구가 없습니다.' : 'No matching tools.'} />
 
         <div id="categories" className="mt-8 space-y-8">
@@ -75,8 +78,10 @@ function ToolsIndex({ locale }: { locale: string }) {
             </section>
           ))}
         </div>
+        <PostList title={t('ui.guides')} posts={postLinks(locale)} />
+        <FaqSection title={t('ui.faq')} faq={copy.faq} />
       </section>
-      <SiteFooter locale={locale} />
+      <SiteFooter locale={locale} path="/tools" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -94,6 +99,7 @@ function ToolsIndex({ locale }: { locale: string }) {
                 isPartOf: { '@id': SITE_ID },
                 mainEntity: { '@type': 'ItemList', itemListElement: activeCategories.flatMap((s) => s.tools).map((tool, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/${locale}/tools/${tool.slug}/`, name: t(`tools.${tool.id}.name`) })) },
               },
+              faqLd(`${SITE}/${locale}/tools/`, locale, copy.faq),
               {
                 '@type': 'BreadcrumbList',
                 itemListElement: [

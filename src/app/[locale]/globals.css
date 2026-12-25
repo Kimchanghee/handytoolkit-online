@@ -42,3 +42,28 @@ img,svg,video,canvas,iframe{max-width:100%;height:auto}
   .legal-body table{width:100%;table-layout:fixed}
   .legal-body th,.legal-body td{overflow-wrap:anywhere;white-space:normal}
 }
+
+/* ===== guide, FAQ and article lists (2026-12-25). This file is precompiled Tailwind, so new layout needs its own rules. ===== */
+.guide{margin-top:2rem;border:1px solid #e5e7eb;border-radius:.75rem;background:#fff;padding:1.5rem;color:#334155;line-height:1.75}
+.guide h2{font-size:1.25rem;line-height:1.75rem;font-weight:600;color:#0f172a}
+.guide h3{margin-top:1.5rem;font-weight:600;color:#0f172a}
+.guide h2+p,.guide h2+ul,.guide h2+ol,.guide h2+dl{margin-top:.75rem}
+.guide ol,.guide ul{margin-top:.75rem;padding-left:1.4rem;list-style:decimal}
+.guide ul{list-style:disc}
+.guide li+li{margin-top:.5rem}
+.guide dl>div+div{margin-top:1rem}
+.guide dt{font-weight:600;color:#0f172a}
+.guide-examples{display:grid;gap:1.5rem}
+.guide-examples h3{margin-top:1rem}
+.guide-examples pre{margin-top:.25rem;border-radius:.5rem;background:#f1f5f9;padding:.75rem;font-size:.85rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.guide-examples pre.out{background:#ecfdf5}
+.guide-label{margin-top:.75rem;font-size:.75rem;line-height:1rem;font-weight:600;color:#475569}
+.guide-examples pre+p:not(.guide-label){margin-top:.5rem}
+.guide ul.guide-posts{list-style:none;padding-left:0}
+.guide-posts a{font-weight:600;color:#047857;text-decoration:underline;text-underline-offset:2px}
+.guide-posts p{font-size:.9rem}
+@media (min-width:768px){.guide-examples{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.guide{padding:1.1rem}}
+/* footer links ran together: these two utilities were missing from the precompiled CSS */
+.gap-x-5{column-gap:1.25rem}
+.gap-y-2{row-gap:.5rem}

@@ -2,7 +2,7 @@
 export const SITE = 'https://handytoolkit.online';
 export const ORG_ID = `${SITE}/#organization`;
 export const SITE_ID = `${SITE}/#website`;
-export const SEO_DATE = '2026-12-24';
+export const SEO_DATE = '2026-12-25';
 export const CONTACT_EMAIL = 'hello@handytoolkit.online';
 
 export interface ToolSeo {
@@ -14,12 +14,12 @@ export interface ToolSeo {
 
 export const TOOL_SEO: Record<string, ToolSeo> = {
   'json-formatter': {
-    title: 'JSON 포매터·검증기 | 붙여넣기만 하면 바로 정리 - HandyTools',
+    title: 'JSON 포맷터·검증기 | 붙여넣기만 하면 바로 정리 - HandyTools',
     description:
       'JSON 문법을 검증하고 들여쓰기로 보기 좋게 정리합니다. API 응답, 설정 파일, 웹훅 페이로드를 붙여넣으면 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.',
     answer: 'JSON을 붙여넣으면 문법 오류를 확인하고 읽기 쉬운 형태로 정리해 주며, 모든 처리는 브라우저 안에서 이뤄집니다.',
     faq: [
-      ['JSON 포매터는 무엇을 하나요?', '입력한 JSON이 올바른 문법인지 검증하고, 들여쓰기가 적용된 읽기 쉬운 형태로 정리합니다.'],
+      ['JSON 포맷터는 무엇을 하나요?', '입력한 JSON이 올바른 문법인지 검증하고, 들여쓰기가 적용된 읽기 쉬운 형태로 정리합니다.'],
       ['JSON 파싱 오류가 나면 무엇부터 확인하나요?', '따옴표 누락, 마지막 쉼표, HTML 엔티티가 섞여 들어온 부분을 가장 먼저 확인하세요.'],
       ['입력한 JSON이 서버로 전송되나요?', '아니요. 이 도구는 브라우저 안에서만 동작하며 입력 내용을 서버로 보내지 않습니다.'],
       ['민감한 데이터를 넣어도 되나요?', '처리는 로컬에서 이뤄지지만, 정리한 결과를 스크린샷이나 채팅으로 공유할 때 토큰과 비밀번호는 지우는 것이 안전합니다.'],
@@ -114,7 +114,7 @@ export const TOOL_SEO: Record<string, ToolSeo> = {
 export const HOME_SEO = {
   title: 'HandyTools | JSON·JWT·QR·비밀번호 무료 온라인 도구 8종',
   description:
-    'JSON 포매터, JWT 디코더, Base64, QR 코드, 비밀번호, UUID, SHA-256 해시, 색상 변환 8가지 개발·생산성 도구를 회원가입 없이 무료로 쓰세요. 브라우저에서만 처리됩니다.',
+    'JSON 포맷터, JWT 디코더, Base64, QR 코드, 비밀번호, UUID, SHA-256 해시, 색상 변환 8가지 개발·생산성 도구를 회원가입 없이 무료로 쓰세요. 브라우저에서만 처리됩니다.',
 };
 
 // English copies of TOOL_SEO / HOME_SEO. Same facts, same number of questions.

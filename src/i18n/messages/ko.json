@@ -1,8 +1,8 @@
 {
   "site": {
     "name": "HandyTools",
-    "tagline": "필요한 모든 도구를 한곳에서",
-    "description": "JSON, JWT, Base64, QR, 비밀번호, UUID, 해시, 색상 변환을 바로 실행하는 무료 온라인 도구 모음입니다."
+    "tagline": "개발자를 위한 무료 온라인 도구 모음",
+    "description": "JSON 포맷터, JWT 디코더, Base64 변환, QR 코드·비밀번호·UUID·해시 생성기, 색상 변환기를 한곳에 모았습니다. 설치와 가입 없이 브라우저에서 바로 쓰세요."
   },
   "nav": {
     "home": "홈",
@@ -21,8 +21,8 @@
   },
   "tools": {
     "json-format": {
-      "name": "JSON 포매터",
-      "description": "JSON 문법 검증 및 보기 좋게 정리. 이스케이프 자동 처리.",
+      "name": "JSON 포맷터",
+      "description": "JSON 문법을 검사하고 들여쓰기해 보기 좋게 정리합니다. 한 줄로 압축할 수도 있습니다.",
       "cta": "JSON 입력"
     },
     "base64": {
@@ -47,12 +47,12 @@
     },
     "uuid-generate": {
       "name": "UUID 생성기",
-      "description": "고유 식별자를 빠르게 생성하고 한 번에 복사합니다.",
+      "description": "UUID v4와 v7을 최대 100개까지 만들고 한 번에 복사합니다.",
       "cta": "UUID 생성"
     },
     "hash-generate": {
       "name": "해시 생성기",
-      "description": "텍스트의 SHA-256 해시를 브라우저에서 계산합니다.",
+      "description": "텍스트의 MD5, SHA-1, SHA-256, SHA-384, SHA-512 해시를 브라우저에서 계산합니다.",
       "cta": "해시 계산"
     },
     "color-convert": {
@@ -73,7 +73,18 @@
     "noSignup": "회원가입 없음",
     "browserOnly": "브라우저에서만 처리",
     "faq": "자주 묻는 질문",
-    "jwtSignatureNote": "서명 검증은 서버 사이드에서만 가능 (HMAC 키 또는 RSA 공개키 필요)."
+    "jwtSignatureNote": "서명 검증은 서버 사이드에서만 가능 (HMAC 키 또는 RSA 공개키 필요).",
+    "searchPlaceholder": "JSON, QR, 비밀번호, 해시...",
+    "openTools": "도구 찾기",
+    "backToTools": "← 도구 목록",
+    "howTo": "사용 방법",
+    "examples": "입력·출력 예시",
+    "input": "입력",
+    "output": "결과",
+    "limits": "주의할 점과 한계",
+    "related": "함께 쓰면 좋은 도구",
+    "relatedPosts": "더 자세한 안내",
+    "guides": "도구 활용 가이드"
   },
   "footer": {
     "about": "소개",
@@ -83,6 +94,7 @@
     "contact": "문의",
     "tools": "도구 목록",
     "blog": "블로그",
-    "rights": "© 2026 HandyTools. All rights reserved."
+    "rights": "© 2026 HandyTools. All rights reserved.",
+    "otherLocale": "English"
   }
 }

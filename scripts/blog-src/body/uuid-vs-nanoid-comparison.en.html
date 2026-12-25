@@ -78,4 +78,4 @@ gen_random_uuid()                                -- v4 (pgcrypto/pg13+)
 <p>They do not leak the record's contents, but they do leak approximate creation time and are guessable within a millisecond range. That is fine for public records and worth thinking about for anything sensitive.</p>
 <h3>What about ULID?</h3>
 <p>ULID is the same idea as UUIDv7 — 48-bit timestamp plus randomness, in Crockford Base32, 26 characters, lexicographically sortable. It is a reasonable alternative if your stack has better ULID support than UUIDv7.</p>
-<p>To generate IDs without installing anything, the <a href="/ko/tools/uuid-generator/">HandyToolkit UUID generator</a> creates v4 values in the browser using <code>crypto.getRandomValues</code>, so the IDs never touch a server.</p>
+<p>To generate IDs without installing anything, the <a href="/ko/tools/uuid-generator/">HandyToolkit UUID generator</a> creates v4 and v7 values in the browser using <code>crypto.getRandomValues</code>, so the IDs never touch a server.</p>

@@ -4,6 +4,8 @@ import { setRequestLocale } from 'next-intl/server';
 import { CodeIcon, KeyRoundIcon, QrCodeIcon, ShieldCheckIcon, PaletteIcon, FingerprintIcon } from 'lucide-react';
 import { TOOLS } from '@/tools/registry';
 import SafeInlineSponsored from '@/components/SafeInlineSponsored';
+import { FaqSection, PostList, faqLd } from '@/components/Guide';
+import { homeCopy, postLinks } from '@/content/site-faq';
 import SiteFooter from '@/components/SiteFooter';
 import { SITE, SITE_ID, jsonLdScript } from '@/lib/seo';
 
@@ -30,6 +32,7 @@ export default async function Home({ params }: Props) {
 
 function HomeContent({ locale }: { locale: string }) {
   const t = useTranslations();
+  const copy = homeCopy(locale);
 
   return (
     <main className="min-h-screen">
@@ -63,20 +66,20 @@ function HomeContent({ locale }: { locale: string }) {
             className="mx-auto mt-8 flex max-w-2xl flex-col gap-3 rounded-2xl border bg-white p-3 shadow-sm sm:flex-row"
           >
             <label className="sr-only" htmlFor="tool-search">
-              Search tools
+              {t('nav.search')}
             </label>
             <input
               id="tool-search"
               name="q"
               type="search"
-              placeholder="JSON, QR, password, hash..."
+              placeholder={t('ui.searchPlaceholder')}
               className="min-h-11 flex-1 rounded-xl border border-slate-200 px-4 text-sm outline-none focus:border-emerald-500"
             />
             <button
               type="submit"
               className="min-h-11 rounded-xl bg-emerald-600 px-5 text-sm font-semibold text-white transition hover:bg-emerald-700"
             >
-              Open tools
+              {t('ui.openTools')}
             </button>
           </form>
         </div>
@@ -103,6 +106,12 @@ function HomeContent({ locale }: { locale: string }) {
             );
           })}
         </div>
+        <section className="guide">
+          <h2>{copy.title}</h2>
+          <p>{copy.text}</p>
+        </section>
+        <PostList title={t('ui.guides')} posts={postLinks(locale)} />
+        <FaqSection title={t('ui.faq')} faq={copy.faq} />
       </section>
 
       <SiteFooter locale={locale} />
@@ -111,10 +120,15 @@ function HomeContent({ locale }: { locale: string }) {
         dangerouslySetInnerHTML={{
           __html: jsonLdScript({
             '@context': 'https://schema.org',
-            '@type': 'ItemList',
-            name: `HandyTools ${t('nav.tools')}`,
-            isPartOf: { '@id': SITE_ID },
-            itemListElement: TOOLS.map((tool, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/${locale}/tools/${tool.slug}/`, name: t(`tools.${tool.id}.name`) })),
+            '@graph': [
+              {
+                '@type': 'ItemList',
+                name: `HandyTools ${t('nav.tools')}`,
+                isPartOf: { '@id': SITE_ID },
+                itemListElement: TOOLS.map((tool, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/${locale}/tools/${tool.slug}/`, name: t(`tools.${tool.id}.name`) })),
+              },
+              faqLd(`${SITE}/${locale}/`, locale, copy.faq),
+            ],
           }),
         }}
       />

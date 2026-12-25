@@ -1,8 +1,8 @@
 {
   "site": {
     "name": "HandyTools",
-    "tagline": "The small tools you keep looking for, in one place",
-    "description": "Run JSON, JWT, Base64, QR, password, UUID, hash and color tools right in your browser. Free, no account."
+    "tagline": "Free online tools for developers and everyday work",
+    "description": "JSON formatter, JWT decoder, Base64 converter, color converter, and generators for QR codes, passwords, UUIDs and hashes. Open one and use it right in your browser."
   },
   "nav": {
     "home": "Home",
@@ -73,7 +73,18 @@
     "noSignup": "No account",
     "browserOnly": "Runs in your browser",
     "faq": "Frequently asked questions",
-    "jwtSignatureNote": "Signatures can only be verified on the server side (an HMAC secret or RSA public key is required)."
+    "jwtSignatureNote": "Signatures can only be verified on the server side (an HMAC secret or RSA public key is required).",
+    "searchPlaceholder": "JSON, QR, password, hash...",
+    "openTools": "Find a tool",
+    "backToTools": "← All tools",
+    "howTo": "How to use it",
+    "examples": "Examples",
+    "input": "Input",
+    "output": "Result",
+    "limits": "Limits to know about",
+    "related": "Related tools",
+    "relatedPosts": "Read more",
+    "guides": "Guides"
   },
   "footer": {
     "about": "About",
@@ -83,6 +94,7 @@
     "contact": "Contact (Korean)",
     "tools": "All tools",
     "blog": "Blog",
-    "rights": "© 2026 HandyTools. All rights reserved."
+    "rights": "© 2026 HandyTools. All rights reserved.",
+    "otherLocale": "한국어"
   }
 }
